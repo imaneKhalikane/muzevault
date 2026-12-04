@@ -19,7 +19,7 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false)
 
   const inputClass =
-    'w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm'
+    'w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm'
 
   useEffect(() => {
     if (stage === 'success') {
@@ -59,26 +59,26 @@ export default function ResetPasswordPage() {
 
   if (stage === 'success') {
     return (
-      <div className="min-h-screen bg-[#fdf8f5] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#F5EFE3] flex items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="text-center mb-10">
             <Link href="/" className="inline-block">
-              <h1 className="font-heading text-3xl font-semibold text-[#3d2535]">Solène</h1>
+              <h1 className="font-heading text-3xl font-black text-[#0E1A14]">Clara</h1>
               <div className="site-subtitle mt-1">AI Creator Vault</div>
             </Link>
           </div>
-          <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8 text-center">
-            <div className="h-14 w-14 rounded-full bg-[#c9829e]/15 flex items-center justify-center mx-auto mb-5">
-              <CheckCircle className="h-7 w-7 text-[#c9829e]" />
+          <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8 text-center">
+            <div className="h-14 w-14 rounded-full bg-[#B58563]/15 flex items-center justify-center mx-auto mb-5">
+              <CheckCircle className="h-7 w-7 text-[#B58563]" />
             </div>
-            <h2 className="font-heading text-2xl font-light text-[#3d2535] mb-2">
+            <h2 className="font-heading text-2xl font-black text-[#0E1A14] mb-2">
               Password updated!
             </h2>
-            <p className="text-sm text-[#7a5060] font-light">
+            <p className="text-sm text-[#4A5E55]">
               Redirecting you to your vault…
             </p>
             <div className="mt-4 flex justify-center">
-              <Loader2 className="h-4 w-4 text-[#c9829e] animate-spin" />
+              <Loader2 className="h-4 w-4 text-[#B58563] animate-spin" />
             </div>
           </div>
         </div>
@@ -87,27 +87,27 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fdf8f5] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#F5EFE3] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
 
         <div className="text-center mb-10">
           <Link href="/" className="inline-block">
-            <h1 className="font-heading text-3xl font-semibold text-[#3d2535]">Solène</h1>
+            <h1 className="font-heading text-3xl font-black text-[#0E1A14]">Clara</h1>
             <div className="site-subtitle mt-1">AI Creator Vault</div>
           </Link>
         </div>
 
         <div className="text-center mb-8">
-          <p className="font-heading text-2xl font-light text-[#3d2535]">Set a new password</p>
-          <p className="text-[#7a5060] mt-1 text-sm font-light">
+          <p className="font-heading text-2xl font-black text-[#0E1A14]">Set a new password</p>
+          <p className="text-[#4A5E55] mt-1 text-sm">
             Choose a strong password for your account
           </p>
         </div>
 
-        <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8">
+        <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-[#7a5060] mb-2">
+              <label className="block text-sm font-medium text-[#4A5E55] mb-2">
                 New Password
               </label>
               <input
@@ -121,7 +121,7 @@ export default function ResetPasswordPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#7a5060] mb-2">
+              <label className="block text-sm font-medium text-[#4A5E55] mb-2">
                 Confirm Password
               </label>
               <input
@@ -153,7 +153,7 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="text-center mt-6">
-          <Link href="/login" className="text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+          <Link href="/login" className="text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
             ← Back to sign in
           </Link>
         </div>

@@ -51,19 +51,19 @@ export default function ImageUpload({ value, onChange }: Props) {
   return (
     <div>
       {displaySrc ? (
-        <div className="relative h-48 rounded-xl overflow-hidden border border-[#edddd4] group">
+        <div className="relative h-48 rounded-xl overflow-hidden border border-[#D4C9B0] group">
           <img src={displaySrc} alt="Uploaded" className="w-full h-full object-cover" />
 
           {/* Uploading indicator overlay */}
           {uploading && (
-            <div className="absolute inset-0 bg-[#3d2535]/50 flex items-center justify-center">
+            <div className="absolute inset-0 bg-[#0E1A14]/50 flex items-center justify-center">
               <Loader2 className="h-7 w-7 text-white animate-spin" />
             </div>
           )}
 
           {/* Hover actions */}
           {!uploading && (
-            <div className="absolute inset-0 bg-[#3d2535]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+            <div className="absolute inset-0 bg-[#0E1A14]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
               <button type="button" onClick={() => inputRef.current?.click()}
                 className="bg-white/20 hover:bg-white/30 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
                 Replace
@@ -82,13 +82,13 @@ export default function ImageUpload({ value, onChange }: Props) {
           onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) uploadFile(f) }}
           onClick={() => inputRef.current?.click()}
           className={`h-48 rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-colors ${
-            dragging ? 'border-[#c9829e] bg-[#c9829e]/5' : 'border-[#edddd4] hover:border-[#e8b4c8] hover:bg-[#fff0eb]'
+            dragging ? 'border-[#B58563] bg-[#B58563]/5' : 'border-[#D4C9B0] hover:border-[#D4C9B0] hover:bg-[#EDE7D6]'
           }`}
         >
           {uploading ? (
-            <><Loader2 className="h-8 w-8 text-[#c9829e] animate-spin mb-2" /><p className="text-sm text-[#7a5060]">Uploading…</p></>
+            <><Loader2 className="h-8 w-8 text-[#B58563] animate-spin mb-2" /><p className="text-sm text-[#4A5E55]">Uploading…</p></>
           ) : (
-            <><Upload className="h-8 w-8 text-[#c5adb8] mb-2" /><p className="text-sm font-medium text-[#7a5060]">Drop image here or click to browse</p><p className="text-xs text-[#c5adb8] mt-1">PNG, JPG, WEBP · any size</p></>
+            <><Upload className="h-8 w-8 text-[#4A5E55] mb-2" /><p className="text-sm font-medium text-[#4A5E55]">Drop image here or click to browse</p><p className="text-xs text-[#4A5E55] mt-1">PNG, JPG, WEBP · any size</p></>
           )}
         </div>
       )}

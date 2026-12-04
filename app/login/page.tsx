@@ -24,7 +24,7 @@ export default function LoginPage() {
   const [resetLoading, setResetLoading] = useState(false)
 
   const inputClass =
-    'w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm'
+    'w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm'
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -52,11 +52,16 @@ export default function LoginPage() {
     setResetError('')
     setResetLoading(true)
     try {
-      const supabase = createClient()
-      const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-        redirectTo: 'https://muzevault.studiolumai.com/auth/confirm',
+      const res = await fetch('/api/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: resetEmail }),
       })
-      if (error) { setResetError(error.message); return }
+      if (!res.ok) {
+        const data = await res.json()
+        setResetError(data.error || 'Failed to send reset email')
+        return
+      }
       setView('forgot-sent')
     } catch {
       setResetError('Something went wrong. Please try again.')
@@ -66,13 +71,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fdf8f5] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#F5EFE3] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
 
         {/* Logo */}
         <div className="text-center mb-10">
           <Link href="/" className="inline-block">
-            <h1 className="font-heading text-3xl font-semibold text-[#3d2535]">Solène</h1>
+            <h1 className="font-heading text-3xl font-black text-[#0E1A14]">Clara</h1>
             <div className="site-subtitle mt-1">AI Creator Vault</div>
           </Link>
         </div>
@@ -81,14 +86,14 @@ export default function LoginPage() {
         {view === 'login' && (
           <>
             <div className="text-center mb-8">
-              <p className="font-heading text-2xl font-light text-[#3d2535]">Welcome back</p>
-              <p className="text-[#7a5060] mt-1 text-sm font-light">Sign in to access your prompt library</p>
+              <p className="font-heading text-2xl font-black text-[#0E1A14]">Welcome back</p>
+              <p className="text-[#4A5E55] mt-1 text-sm">Sign in to access your prompt library</p>
             </div>
 
-            <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8">
+            <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8">
               <form onSubmit={handleLogin} className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#7a5060] mb-2">Email address</label>
+                  <label className="block text-sm font-medium text-[#4A5E55] mb-2">Email address</label>
                   <input
                     type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     required placeholder="you@example.com" className={inputClass}
@@ -96,11 +101,11 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="block text-sm font-medium text-[#7a5060]">Password</label>
+                    <label className="block text-sm font-medium text-[#4A5E55]">Password</label>
                     <button
                       type="button"
                       onClick={() => { setResetEmail(email); setView('forgot') }}
-                      className="text-xs text-[#c9829e] hover:text-[#3d2535] transition-colors"
+                      className="text-xs text-[#B58563] hover:text-[#0E1A14] transition-colors"
                     >
                       Forgot Password?
                     </button>
@@ -126,14 +131,14 @@ export default function LoginPage() {
               </form>
             </div>
 
-            <p className="text-center text-sm text-[#7a5060] mt-6">
+            <p className="text-center text-sm text-[#4A5E55] mt-6">
               Having trouble?{' '}
-              <a href="mailto:contact@studiolumai.com" className="text-[#c9829e] hover:text-[#3d2535] transition-colors">
+              <a href="mailto:contact@studiolumai.com" className="text-[#B58563] hover:text-[#0E1A14] transition-colors">
                 Contact support
               </a>
             </p>
             <div className="text-center mt-4">
-              <Link href="/" className="text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+              <Link href="/" className="text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
                 ← Back to home
               </Link>
             </div>
@@ -144,16 +149,16 @@ export default function LoginPage() {
         {view === 'forgot' && (
           <>
             <div className="text-center mb-8">
-              <p className="font-heading text-2xl font-light text-[#3d2535]">Reset your password</p>
-              <p className="text-[#7a5060] mt-1 text-sm font-light">
+              <p className="font-heading text-2xl font-black text-[#0E1A14]">Reset your password</p>
+              <p className="text-[#4A5E55] mt-1 text-sm">
                 Enter your email and we&apos;ll send you a reset link
               </p>
             </div>
 
-            <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8">
+            <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8">
               <form onSubmit={handleReset} className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-[#7a5060] mb-2">Email address</label>
+                  <label className="block text-sm font-medium text-[#4A5E55] mb-2">Email address</label>
                   <input
                     type="email" value={resetEmail} onChange={(e) => setResetEmail(e.target.value)}
                     required placeholder="you@example.com" className={inputClass}
@@ -177,7 +182,7 @@ export default function LoginPage() {
 
             <button
               onClick={() => setView('login')}
-              className="flex items-center gap-1.5 mx-auto mt-6 text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors"
+              className="flex items-center gap-1.5 mx-auto mt-6 text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to sign in
@@ -188,14 +193,14 @@ export default function LoginPage() {
         {/* ── CONFIRMATION VIEW ── */}
         {view === 'forgot-sent' && (
           <>
-            <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8 text-center">
-              <div className="h-14 w-14 rounded-full bg-[#c9829e]/15 flex items-center justify-center mx-auto mb-5">
+            <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8 text-center">
+              <div className="h-14 w-14 rounded-full bg-[#B58563]/15 flex items-center justify-center mx-auto mb-5">
                 <span className="text-2xl">✉️</span>
               </div>
-              <h2 className="font-heading text-2xl font-light text-[#3d2535] mb-3">Check your inbox!</h2>
-              <p className="text-sm text-[#7a5060] font-light leading-relaxed">
+              <h2 className="font-heading text-2xl font-black text-[#0E1A14] mb-3">Check your inbox!</h2>
+              <p className="text-sm text-[#4A5E55] leading-relaxed">
                 We&apos;ve sent a password reset link to{' '}
-                <span className="font-medium text-[#3d2535]">{resetEmail}</span>.
+                <span className="font-medium text-[#0E1A14]">{resetEmail}</span>.
                 <br />
                 Check your spam folder if you don&apos;t see it.
               </p>
@@ -203,7 +208,7 @@ export default function LoginPage() {
 
             <button
               onClick={() => setView('login')}
-              className="flex items-center gap-1.5 mx-auto mt-6 text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors"
+              className="flex items-center gap-1.5 mx-auto mt-6 text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to sign in

@@ -11,7 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!profile?.is_admin) redirect('/library')
 
   return (
-    <div className="flex min-h-screen bg-[#fdf8f5]">
+    <div className="flex min-h-screen bg-[#F5EFE3]">
       <Sidebar />
       <main className="flex-1 overflow-auto">{children}</main>
     </div>

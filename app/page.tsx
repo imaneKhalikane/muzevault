@@ -33,7 +33,7 @@ const TESTIMONIALS = [
     name: 'Camille R.',
     role: 'UGC Creator · 42k followers',
     avatar: 'C',
-    text: "I was spending hours trying to write prompts from scratch. Solène's vault changed everything — I generated 3 avatars in 20 minutes and they all looked like proper editorial shoots.",
+    text: "I was spending hours trying to write prompts from scratch. Clara's vault changed everything — I generated 3 avatars in 20 minutes and they all looked like proper editorial shoots.",
     stars: 5,
   },
   {
@@ -75,7 +75,7 @@ const HOW_IT_WORKS = [
   {
     step: '03',
     title: 'Animate with a Motion Prompt',
-    description: 'Use the paired motion prompt to bring your avatar to life with realistic movement.',
+    description: 'Some prompts include a motion prompt — use it to animate your avatar with cinematic, lifelike movement.',
     icon: Zap,
   },
 ]
@@ -91,7 +91,7 @@ export default async function LandingPage() {
 
   const FEATURES = [
     { icon: ImageIcon, title: promptLabel, desc: 'Hand-crafted prompts for stunning AI avatars' },
-    { icon: Video, title: 'Motion Prompts', desc: 'Paired animation prompts for every image' },
+    { icon: Video, title: 'Motion Prompts', desc: 'Select prompts include animation prompts to bring your avatar to life' },
     { icon: Tag, title: 'Tagged & Categorised', desc: 'Filter by Ad campaign, UGC, Editorial & more' },
     { icon: BookOpen, title: 'New Prompts Weekly', desc: 'Fresh content added every week' },
     { icon: RefreshCw, title: 'Multi-Style Library', desc: 'Portraits, editorial, commercial & more' },
@@ -99,18 +99,18 @@ export default async function LandingPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#fdf8f5]">
+    <div className="min-h-screen bg-[#F5EFE3]">
       {/* ── NAV ── */}
-      <nav className="fixed top-0 inset-x-0 z-50 border-b border-[#edddd4] bg-[#fdf8f5]/90 backdrop-blur-md">
+      <nav className="fixed top-0 inset-x-0 z-50 border-b border-[#D4C9B0] bg-[#F5EFE3]/90 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
           <div>
-            <span className="font-heading text-xl font-semibold text-[#3d2535] tracking-wide">
-              Solène
+            <span className="font-heading text-xl font-black text-[#0E1A14] tracking-wide">
+              Clara
             </span>
             <div className="site-subtitle">AI Creator Vault</div>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/login" className="text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors font-medium">
+            <Link href="/login" className="text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors font-medium">
               Sign In
             </Link>
             <Link href="https://www.studiolumai.com/muzevaultorder" className="btn-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-sm">
@@ -132,14 +132,14 @@ export default async function LandingPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(to bottom, rgba(61,37,53,0.55) 0%, rgba(61,37,53,0.85) 100%)',
+                    'linear-gradient(to bottom, rgba(14,26,20,0.55) 0%, rgba(14,26,20,0.85) 100%)',
                 }}
               />
             </div>
           ))}
         </div>
         {/* Additional fade to background at very bottom so content blends in */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fdf8f5]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F5EFE3]" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 backdrop-blur-sm px-4 py-1.5 text-sm text-white mb-8 font-medium">
@@ -168,7 +168,7 @@ export default async function LandingPage() {
             </Link>
             <Link
               href="/login"
-              className="w-full sm:w-auto px-9 py-4 rounded-[30px] text-base font-medium border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] hover:bg-[#fff0eb] transition-all"
+              className="w-full sm:w-auto px-9 py-4 rounded-[30px] text-base font-medium border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] hover:bg-[#EDE7D6] transition-all"
             >
               I Already Purchased →
             </Link>
@@ -177,28 +177,28 @@ export default async function LandingPage() {
       </section>
 
       {/* ── HOW IT WORKS ── */}
-      <section className="py-24 px-6 bg-[#fdf8f5]">
+      <section className="py-24 px-6 bg-[#F5EFE3]">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-[#3d2535] mb-3">
+            <h2 className="font-heading text-4xl md:text-5xl font-black text-[#0E1A14] mb-3">
               How It Works
             </h2>
-            <p className="text-[#7a5060] font-light">Three steps from prompt to video-ready avatar</p>
+            <p className="text-[#4A5E55]">Three steps from prompt to video-ready avatar</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {HOW_IT_WORKS.map(({ step, title, description, icon: Icon }) => (
               <div
                 key={step}
-                className="relative bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8 hover:border-[#e8b4c8] transition-colors"
+                className="relative bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8 hover:border-[#B58563] transition-colors"
               >
-                <div className="absolute top-6 right-6 font-heading text-5xl font-light text-[#edddd4]">
+                <div className="absolute top-6 right-6 font-heading text-5xl font-black text-[#D4C9B0]">
                   {step}
                 </div>
-                <div className="h-11 w-11 rounded-xl bg-[#c9829e]/10 flex items-center justify-center mb-6">
-                  <Icon className="h-5 w-5 text-[#c9829e]" />
+                <div className="h-11 w-11 rounded-xl bg-[#1A3A2E]/10 flex items-center justify-center mb-6">
+                  <Icon className="h-5 w-5 text-[#1A3A2E]" />
                 </div>
-                <h3 className="font-heading text-xl font-medium text-[#3d2535] mb-3">{title}</h3>
-                <p className="text-[#7a5060] leading-relaxed text-sm font-light">{description}</p>
+                <h3 className="font-heading text-xl font-black text-[#0E1A14] mb-3">{title}</h3>
+                <p className="text-[#4A5E55] leading-relaxed text-sm">{description}</p>
               </div>
             ))}
           </div>
@@ -206,22 +206,22 @@ export default async function LandingPage() {
       </section>
 
       {/* ── CAROUSEL ── */}
-      <section className="py-16 bg-[#fdf8f5] overflow-hidden">
+      <section className="py-16 bg-[#F5EFE3] overflow-hidden">
         <div className="text-center mb-10">
           <p className="site-subtitle mb-2">From the vault</p>
-          <h2 className="font-heading text-3xl md:text-4xl font-light text-[#3d2535]">
+          <h2 className="font-heading text-3xl md:text-4xl font-black text-[#0E1A14]">
             Latest AI Avatars
           </h2>
         </div>
         <div className="relative overflow-hidden">
           {/* Fade edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-[#fdf8f5] to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-[#fdf8f5] to-transparent" />
+          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-[#F5EFE3] to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-[#F5EFE3] to-transparent" />
           <div className="flex animate-marquee gap-3" style={{ width: 'max-content' }}>
             {[...CAROUSEL_IMAGES, ...CAROUSEL_IMAGES].map((src, i) => (
               <div key={i} className="relative flex-shrink-0 w-[220px] h-[310px] rounded-2xl overflow-hidden shadow-sm">
                 <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3d2535]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1A14]/20 to-transparent" />
               </div>
             ))}
           </div>
@@ -229,26 +229,26 @@ export default async function LandingPage() {
       </section>
 
       {/* ── WHAT'S INSIDE ── */}
-      <section className="py-24 px-6 bg-[#fff0eb]">
+      <section className="py-24 px-6 bg-[#EDE7D6]">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-[#3d2535] mb-3">
+            <h2 className="font-heading text-4xl md:text-5xl font-black text-[#0E1A14] mb-3">
               What&apos;s Inside
             </h2>
-            <p className="text-[#7a5060] font-light">Everything you need to create AI talking-head videos</p>
+            <p className="text-[#4A5E55]">Everything you need to create AI talking-head videos</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FEATURES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="flex items-start gap-4 bg-[#fdf8f5] border border-[#edddd4] rounded-xl p-6 hover:border-[#e8b4c8] transition-colors"
+                className="flex items-start gap-4 bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl p-6 hover:border-[#B58563] transition-colors"
               >
-                <div className="h-10 w-10 shrink-0 rounded-lg bg-[#c9829e]/10 flex items-center justify-center">
-                  <Icon className="h-5 w-5 text-[#c9829e]" />
+                <div className="h-10 w-10 shrink-0 rounded-lg bg-[#1A3A2E]/10 flex items-center justify-center">
+                  <Icon className="h-5 w-5 text-[#1A3A2E]" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-[#3d2535] mb-1">{title}</h3>
-                  <p className="text-sm text-[#7a5060] font-light">{desc}</p>
+                  <h3 className="font-semibold text-[#0E1A14] mb-1">{title}</h3>
+                  <p className="text-sm text-[#4A5E55]">{desc}</p>
                 </div>
               </div>
             ))}
@@ -257,18 +257,18 @@ export default async function LandingPage() {
       </section>
 
       {/* ── COMMISSION ── */}
-      <section className="py-24 px-6 bg-[#3d2535] overflow-hidden relative">
+      <section className="py-24 px-6 bg-[#1A3A2E] overflow-hidden relative">
         {/* Decorative blobs */}
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #c9829e, transparent)' }} />
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #d4a574, transparent)' }} />
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #B58563, transparent)' }} />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #B58563, transparent)' }} />
 
         <div className="mx-auto max-w-5xl relative z-10">
           <div className="text-center mb-14">
-            <p className="site-subtitle text-[#c9829e] mb-3">Affiliate Program</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-white mb-4">
+            <p className="site-subtitle text-[#B58563] mb-3">Affiliate Program</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-black text-white mb-4">
               Earn <span className="gradient-text">60% commission</span><br />on every sale you refer
             </h2>
-            <p className="text-white/60 font-light max-w-xl mx-auto">
+            <p className="text-white/60 max-w-xl mx-auto">
               Share your unique link. When someone buys through you, you keep 60% — automatically paid out. No cap, no minimum.
             </p>
           </div>
@@ -280,10 +280,10 @@ export default async function LandingPage() {
               { icon: TrendingUp, value: 'Instant', label: 'Payout per conversion', sub: 'Automated payouts' },
             ].map(({ icon: Icon, value, label, sub }) => (
               <div key={label} className="bg-white/5 border border-white/10 rounded-2xl p-7 text-center hover:bg-white/10 transition-colors">
-                <div className="h-11 w-11 rounded-xl bg-[#c9829e]/20 flex items-center justify-center mx-auto mb-4">
-                  <Icon className="h-5 w-5 text-[#c9829e]" />
+                <div className="h-11 w-11 rounded-xl bg-[#B58563]/20 flex items-center justify-center mx-auto mb-4">
+                  <Icon className="h-5 w-5 text-[#B58563]" />
                 </div>
-                <p className="font-heading text-3xl font-light text-white mb-1">{value}</p>
+                <p className="font-heading text-3xl font-black text-white mb-1">{value}</p>
                 <p className="text-sm font-medium text-white/80">{label}</p>
                 <p className="text-xs text-white/40 mt-0.5">{sub}</p>
               </div>
@@ -304,33 +304,33 @@ export default async function LandingPage() {
       </section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="py-24 px-6 bg-[#fff0eb]">
+      <section className="py-24 px-6 bg-[#EDE7D6]">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-14">
             <p className="site-subtitle mb-2">What creators say</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-[#3d2535]">
+            <h2 className="font-heading text-4xl md:text-5xl font-black text-[#0E1A14]">
               Real results, real creators
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {TESTIMONIALS.map(({ name, role, avatar, text, stars }) => (
-              <div key={name} className="bg-[#fdf8f5] border border-[#edddd4] rounded-2xl p-6 flex flex-col gap-4 hover:border-[#e8b4c8] transition-colors">
+              <div key={name} className="bg-[#F5EFE3] border border-[#D4C9B0] rounded-2xl p-6 flex flex-col gap-4 hover:border-[#B58563] transition-colors">
                 {/* Stars */}
                 <div className="flex gap-0.5">
                   {Array.from({ length: stars }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-[#c9829e] text-[#c9829e]" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-[#B58563] text-[#B58563]" />
                   ))}
                 </div>
                 {/* Quote */}
-                <p className="text-sm text-[#7a5060] leading-relaxed font-light flex-1">&ldquo;{text}&rdquo;</p>
+                <p className="text-sm text-[#4A5E55] leading-relaxed flex-1">&ldquo;{text}&rdquo;</p>
                 {/* Author */}
-                <div className="flex items-center gap-3 pt-2 border-t border-[#edddd4]">
-                  <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#c9829e] to-[#d4a574] flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                <div className="flex items-center gap-3 pt-2 border-t border-[#D4C9B0]">
+                  <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#1A3A2E] to-[#B58563] flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
                     {avatar}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#3d2535]">{name}</p>
-                    <p className="text-xs text-[#c5adb8]">{role}</p>
+                    <p className="text-sm font-semibold text-[#0E1A14]">{name}</p>
+                    <p className="text-xs text-[#4A5E55]">{role}</p>
                   </div>
                 </div>
               </div>
@@ -340,14 +340,14 @@ export default async function LandingPage() {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section className="py-32 px-6 bg-[#fdf8f5]">
+      <section className="py-32 px-6 bg-[#F5EFE3]">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-heading text-5xl md:text-6xl font-light text-[#3d2535] mb-6 leading-tight">
+          <h2 className="font-heading text-5xl md:text-6xl font-black text-[#0E1A14] mb-6 leading-tight">
             Ready to build your{' '}
             <span className="gradient-text">AI brand?</span>
           </h2>
-          <p className="text-[#7a5060] text-lg mb-8 font-light">
-            Join creators using Solène&apos;s vault to produce professional AI content — no camera, no
+          <p className="text-[#4A5E55] text-lg mb-8">
+            Join creators using Clara&apos;s vault to produce professional AI content — no camera, no
             studio, no limits.
           </p>
           <Link
@@ -360,16 +360,16 @@ export default async function LandingPage() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer className="border-t border-[#edddd4] py-8 px-6 bg-[#fff0eb]">
+      <footer className="border-t border-[#D4C9B0] py-8 px-6 bg-[#EDE7D6]">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <span className="font-heading text-base font-semibold text-[#3d2535]">Solène</span>
+            <span className="font-heading text-base font-black text-[#0E1A14]">Clara</span>
             <div className="site-subtitle mt-0.5">AI Creator Vault</div>
           </div>
-          <p className="text-sm text-[#7a5060]">
-            © {new Date().getFullYear()} Solène. All rights reserved.
+          <p className="text-sm text-[#4A5E55]">
+            © {new Date().getFullYear()} Clara. All rights reserved.
           </p>
-          <Link href="/login" className="text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+          <Link href="/login" className="text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
             Member Login
           </Link>
         </div>

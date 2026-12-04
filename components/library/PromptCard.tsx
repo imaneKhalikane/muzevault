@@ -11,27 +11,27 @@ export default function PromptCard({ prompt, onClick }: Props) {
   return (
     <button
       onClick={onClick}
-      className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-[#fff0eb] border border-[#edddd4] hover:border-[#e8b4c8] hover:shadow-md transition-all hover:scale-[1.02] duration-200 text-left w-full"
+      className="group relative aspect-[9/16] rounded-xl overflow-hidden bg-[#EDE7D6] hover:shadow-md transition-all hover:scale-[1.02] duration-200 text-left w-full"
     >
       {/* Image */}
       {prompt.image_url ? (
         <img
           src={prompt.image_url}
           alt={prompt.title}
-          className="absolute inset-0 w-full h-full object-contain"
+          className="absolute inset-0 w-full h-full object-cover"
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#EDE7D6] to-[#D4C9B0] flex items-center justify-center">
           <span className="text-4xl">🎭</span>
         </div>
       )}
 
       {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#3d2535]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1A14]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
       {/* Motion badge */}
       {prompt.motion_prompt && (
-        <div className="absolute top-2 left-2 bg-[#c9829e] text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm">
+        <div className="absolute top-2 left-2 bg-[#B58563] text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide shadow-sm">
           Motion
         </div>
       )}

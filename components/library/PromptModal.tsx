@@ -90,13 +90,13 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3d2535]/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E1A14]/40 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="relative w-full max-w-[90vw] max-h-[90vh] bg-[#fdf8f5] border border-[#edddd4] rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-xl">
+      <div className="relative w-full max-w-[90vw] max-h-[90vh] bg-[#F5EFE3] border border-[#D4C9B0] rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-xl">
 
         {/* ── LEFT: IMAGE / VIDEO (60%) ── */}
-        <div className="relative md:w-[60%] bg-[#1a1014] flex-shrink-0 flex items-center justify-center">
+        <div className="relative md:w-[60%] bg-[#0E1A14] flex-shrink-0 flex items-center justify-center">
           <div className="relative w-full h-72 md:h-full md:min-h-[500px]">
 
             {/* Image layer */}
@@ -111,7 +111,7 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
                   className="absolute inset-0 w-full h-full object-contain"
                 />
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#EDE7D6] to-[#D4C9B0] flex items-center justify-center">
                   <span className="text-8xl">🎭</span>
                 </div>
               )}
@@ -140,7 +140,7 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
                     videoPaused ? 'opacity-100' : 'opacity-0'
                   )}
                 >
-                  <div className="bg-[#3d2535]/60 rounded-full p-4 backdrop-blur-sm">
+                  <div className="bg-[#0E1A14]/60 rounded-full p-4 backdrop-blur-sm">
                     <Play className="h-8 w-8 text-white" />
                   </div>
                 </div>
@@ -150,12 +150,12 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
 
           {/* Image / Motion toggle — only when motion prompt exists */}
           {hasMotion && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#fdf8f5]/80 backdrop-blur-sm rounded-[30px] p-1 border border-[#edddd4]">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#F5EFE3]/80 backdrop-blur-sm rounded-[30px] p-1 border border-[#D4C9B0]">
               <button
                 onClick={() => switchTab('image')}
                 className={clsx(
                   'px-3 py-1.5 rounded-[30px] text-xs font-medium transition-all',
-                  tab === 'image' ? 'bg-[#3d2535] text-[#fdf8f5]' : 'text-[#7a5060] hover:text-[#3d2535]'
+                  tab === 'image' ? 'bg-[#0E1A14] text-[#F5EFE3]' : 'text-[#4A5E55] hover:text-[#0E1A14]'
                 )}
               >
                 Image
@@ -164,7 +164,7 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
                 onClick={() => switchTab('motion')}
                 className={clsx(
                   'px-3 py-1.5 rounded-[30px] text-xs font-medium transition-all',
-                  tab === 'motion' ? 'bg-[#c9829e] text-white' : 'text-[#7a5060] hover:text-[#3d2535]'
+                  tab === 'motion' ? 'bg-[#B58563] text-white' : 'text-[#4A5E55] hover:text-[#0E1A14]'
                 )}
               >
                 Motion
@@ -174,7 +174,7 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
 
           {/* Click-to-pause hint — only visible in video mode */}
           {showVideoInPanel && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#3d2535]/50 backdrop-blur-sm rounded-full px-3 py-1 pointer-events-none">
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#0E1A14]/50 backdrop-blur-sm rounded-full px-3 py-1 pointer-events-none">
               {videoPaused
                 ? <><Play className="h-3 w-3 text-white" /><span className="text-[10px] text-white/80">Click to play</span></>
                 : <><Pause className="h-3 w-3 text-white" /><span className="text-[10px] text-white/80">Click to pause</span></>
@@ -183,93 +183,93 @@ export default function PromptModal({ prompts, initialIndex, onClose }: Props) {
           )}
 
           {/* Prev / Next */}
-          <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#fdf8f5]/80 hover:bg-[#fff0eb] border border-[#edddd4] flex items-center justify-center text-[#3d2535] transition-colors shadow-sm">
+          <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#F5EFE3]/80 hover:bg-[#EDE7D6] border border-[#D4C9B0] flex items-center justify-center text-[#0E1A14] transition-colors shadow-sm">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#fdf8f5]/80 hover:bg-[#fff0eb] border border-[#edddd4] flex items-center justify-center text-[#3d2535] transition-colors shadow-sm">
+          <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-[#F5EFE3]/80 hover:bg-[#EDE7D6] border border-[#D4C9B0] flex items-center justify-center text-[#0E1A14] transition-colors shadow-sm">
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
 
         {/* ── RIGHT: INFO (40%) ── */}
-        <div className="md:w-[40%] flex flex-col overflow-y-auto bg-[#fdf8f5]">
+        <div className="md:w-[40%] flex flex-col overflow-y-auto bg-[#F5EFE3]">
           {/* Header */}
-          <div className="flex items-center justify-between p-5 border-b border-[#edddd4]">
+          <div className="flex items-center justify-between p-5 border-b border-[#D4C9B0]">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#c9829e] to-[#d4a574] flex items-center justify-center text-sm font-bold text-white">
-                S
+              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#1A3A2E] to-[#B58563] flex items-center justify-center text-sm font-bold text-white">
+                C
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#3d2535] font-heading">Solène</p>
-                <p className="text-xs text-[#7a5060]">AI Creator | AI Founder</p>
+                <p className="text-sm font-black text-[#0E1A14] font-heading">Clara</p>
+                <p className="text-xs text-[#4A5E55]">AI Creator | AI Founder</p>
               </div>
             </div>
-            <button onClick={onClose} className="h-8 w-8 rounded-full hover:bg-[#fff0eb] flex items-center justify-center text-[#7a5060] hover:text-[#3d2535] transition-colors">
+            <button onClick={onClose} className="h-8 w-8 rounded-full hover:bg-[#EDE7D6] flex items-center justify-center text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Body */}
           <div className="flex-1 p-5 space-y-4">
-            <h2 className="font-heading text-xl font-medium text-[#3d2535] leading-snug">{prompt.title}</h2>
+            <h2 className="font-heading text-xl font-black text-[#0E1A14] leading-snug">{prompt.title}</h2>
 
             {/* Badges */}
             <div className="flex items-center flex-wrap gap-2">
               {prompt.category && (
-                <span className="bg-[#e8b4c8]/30 text-[#c9829e] border border-[#e8b4c8] text-xs font-medium px-3 py-1 rounded-full">
+                <span className="bg-[#B58563]/20 text-[#B58563] border border-[#B58563]/40 text-xs font-medium px-3 py-1 rounded-full">
                   {prompt.category.name}
                 </span>
               )}
               {prompt.tags?.map((tag) => (
-                <span key={tag} className="bg-[#fff0eb] border border-[#edddd4] text-[#7a5060] text-xs px-3 py-1 rounded-full">
+                <span key={tag} className="bg-[#EDE7D6] border border-[#D4C9B0] text-[#4A5E55] text-xs px-3 py-1 rounded-full">
                   {tag}
                 </span>
               ))}
             </div>
 
             {/* Prompt tabs */}
-            <div className="border border-[#edddd4] rounded-xl overflow-hidden">
-              <div className="flex border-b border-[#edddd4]">
+            <div className="border border-[#D4C9B0] rounded-xl overflow-hidden">
+              <div className="flex border-b border-[#D4C9B0]">
                 <button
                   onClick={() => switchTab('image')}
-                  className={clsx('flex-1 py-2.5 text-xs font-medium transition-colors', tab === 'image' ? 'bg-[#c9829e]/10 text-[#c9829e]' : 'text-[#7a5060] hover:text-[#3d2535] bg-[#fff0eb]')}
+                  className={clsx('flex-1 py-2.5 text-xs font-medium transition-colors', tab === 'image' ? 'bg-[#1A3A2E]/10 text-[#1A3A2E]' : 'text-[#4A5E55] hover:text-[#0E1A14] bg-[#EDE7D6]')}
                 >
                   Image Prompt
                 </button>
                 {hasMotion && (
                   <button
                     onClick={() => switchTab('motion')}
-                    className={clsx('flex-1 py-2.5 text-xs font-medium transition-colors border-l border-[#edddd4]', tab === 'motion' ? 'bg-[#c9829e]/10 text-[#c9829e]' : 'text-[#7a5060] hover:text-[#3d2535] bg-[#fff0eb]')}
+                    className={clsx('flex-1 py-2.5 text-xs font-medium transition-colors border-l border-[#D4C9B0]', tab === 'motion' ? 'bg-[#B58563]/10 text-[#B58563]' : 'text-[#4A5E55] hover:text-[#0E1A14] bg-[#EDE7D6]')}
                   >
                     Motion Prompt
                   </button>
                 )}
               </div>
-              <div className="p-4 bg-[#fdf8f5]">
+              <div className="p-4 bg-[#F5EFE3]">
                 {activePromptText ? (
                   <>
-                    <p className={clsx('text-sm text-[#3d2535] leading-relaxed font-light', !expanded && 'line-clamp-3')}>
+                    <p className={clsx('text-sm text-[#0E1A14] leading-relaxed', !expanded && 'line-clamp-3')}>
                       {activePromptText}
                     </p>
                     {activePromptText.length > 200 && (
-                      <button onClick={() => setExpanded((v) => !v)} className="mt-2 flex items-center gap-1 text-xs text-[#c9829e] hover:text-[#3d2535] transition-colors">
+                      <button onClick={() => setExpanded((v) => !v)} className="mt-2 flex items-center gap-1 text-xs text-[#B58563] hover:text-[#0E1A14] transition-colors">
                         {expanded ? 'See less' : 'See more'}
                         <ChevronDown className={clsx('h-3 w-3 transition-transform', expanded && 'rotate-180')} />
                       </button>
                     )}
-                    <button onClick={copyPrompt} className="mt-3 flex items-center gap-1.5 text-xs text-[#7a5060] hover:text-[#3d2535] transition-colors">
+                    <button onClick={copyPrompt} className="mt-3 flex items-center gap-1.5 text-xs text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
                       <Copy className="h-3 w-3" />Copy text
                     </button>
                   </>
                 ) : (
-                  <p className="text-sm text-[#c5adb8] italic">No prompt available.</p>
+                  <p className="text-sm text-[#4A5E55] italic">No prompt available.</p>
                 )}
               </div>
             </div>
           </div>
 
           {/* Sticky footer CTA */}
-          <div className="p-5 border-t border-[#edddd4] bg-[#fdf8f5]">
+          <div className="p-5 border-t border-[#D4C9B0] bg-[#F5EFE3]">
             <button
               onClick={copyPrompt}
               disabled={!activePromptText}

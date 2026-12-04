@@ -88,19 +88,19 @@ export default function PromptForm({ categories, prompt }: Props) {
     }
   }
 
-  const inputClass = "w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm"
+  const inputClass = "w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm"
 
   return (
     <form onSubmit={handleSave} className="max-w-2xl mx-auto space-y-6">
       {/* Title */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">Title *</label>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">Title *</label>
         <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="e.g. Cinematic Female Portrait" className={inputClass} />
       </div>
 
       {/* Category */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">Category</label>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">Category</label>
         <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className={inputClass}>
           <option value="">Select a category</option>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -109,11 +109,11 @@ export default function PromptForm({ categories, prompt }: Props) {
 
       {/* Tags */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">Tags</label>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">Tags</label>
         <div className="flex flex-wrap gap-2 mb-3">
           {TAG_OPTIONS.map((tag) => (
             <button key={tag} type="button" onClick={() => toggleTag(tag)}
-              className={`px-3 py-1.5 rounded-[30px] text-xs font-medium transition-colors ${tags.includes(tag) ? 'bg-[#3d2535] text-[#fdf8f5]' : 'bg-[#fdf8f5] border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e]'}`}>
+              className={`px-3 py-1.5 rounded-[30px] text-xs font-medium transition-colors ${tags.includes(tag) ? 'bg-[#0E1A14] text-[#F5EFE3]' : 'bg-[#F5EFE3] border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563]'}`}>
               {tag}
             </button>
           ))}
@@ -122,16 +122,16 @@ export default function PromptForm({ categories, prompt }: Props) {
           <input type="text" value={customTag} onChange={(e) => setCustomTag(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addCustomTag())}
             placeholder="Add custom tag…" className={`flex-1 ${inputClass}`} />
-          <button type="button" onClick={addCustomTag} className="px-4 py-2.5 rounded-xl bg-[#fff0eb] border border-[#edddd4] text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+          <button type="button" onClick={addCustomTag} className="px-4 py-2.5 rounded-xl bg-[#EDE7D6] border border-[#D4C9B0] text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
             Add
           </button>
         </div>
         {tags.filter((t) => !TAG_OPTIONS.includes(t)).length > 0 && (
           <div className="flex flex-wrap gap-2 mt-2">
             {tags.filter((t) => !TAG_OPTIONS.includes(t)).map((t) => (
-              <span key={t} className="flex items-center gap-1 bg-[#c9829e]/10 text-[#c9829e] text-xs px-2 py-1 rounded-lg">
+              <span key={t} className="flex items-center gap-1 bg-[#B58563]/10 text-[#B58563] text-xs px-2 py-1 rounded-lg">
                 {t}
-                <button type="button" onClick={() => setTags((prev) => prev.filter((x) => x !== t))} className="hover:text-[#3d2535]">×</button>
+                <button type="button" onClick={() => setTags((prev) => prev.filter((x) => x !== t))} className="hover:text-[#0E1A14]">×</button>
               </span>
             ))}
           </div>
@@ -140,21 +140,21 @@ export default function PromptForm({ categories, prompt }: Props) {
 
       {/* Image */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">Image</label>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">Image</label>
         <ImageUpload value={imageUrl} onChange={setImageUrl} />
       </div>
 
       {/* Image prompt */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">Image Prompt</label>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">Image Prompt</label>
         <textarea value={imagePrompt} onChange={(e) => setImagePrompt(e.target.value)} rows={6}
           placeholder="Paste the full image generation prompt here…" className={`${inputClass} resize-y`} />
       </div>
 
       {/* Motion prompt */}
       <div>
-        <label className="block text-sm font-medium text-[#7a5060] mb-2">
-          Motion Prompt <span className="text-[#c5adb8] font-normal">(optional)</span>
+        <label className="block text-sm font-medium text-[#4A5E55] mb-2">
+          Motion Prompt <span className="text-[#4A5E55] font-normal">(optional)</span>
         </label>
         <textarea value={motionPrompt} onChange={(e) => setMotionPrompt(e.target.value)} rows={6}
           placeholder="Paste the motion / animation prompt here…" className={`${inputClass} resize-y`} />
@@ -163,28 +163,28 @@ export default function PromptForm({ categories, prompt }: Props) {
       {/* Video upload — only shown when motion prompt exists */}
       {motionPrompt.trim() && (
         <div>
-          <label className="block text-sm font-medium text-[#7a5060] mb-2 flex items-center gap-1.5">
-            <Video className="h-4 w-4 text-[#c9829e]" />
-            Motion Video <span className="text-[#c5adb8] font-normal">(optional)</span>
+          <label className="block text-sm font-medium text-[#4A5E55] mb-2 flex items-center gap-1.5">
+            <Video className="h-4 w-4 text-[#B58563]" />
+            Motion Video <span className="text-[#4A5E55] font-normal">(optional)</span>
           </label>
 
           {videoUrl ? (
             <div className="space-y-3">
               {/* Preview player */}
-              <div className="rounded-xl overflow-hidden bg-black aspect-video border border-[#edddd4]">
+              <div className="rounded-xl overflow-hidden bg-black aspect-video border border-[#D4C9B0]">
                 <video src={videoUrl} controls className="w-full h-full object-contain" />
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-xs text-emerald-600 flex items-center gap-1.5">
                   <CheckCircle className="h-3.5 w-3.5" />Video ready
                 </span>
-                <label className="text-xs text-[#c9829e] cursor-pointer hover:text-[#3d2535] transition-colors font-medium">
+                <label className="text-xs text-[#B58563] cursor-pointer hover:text-[#0E1A14] transition-colors font-medium">
                   Replace video
                   <input type="file" accept=".mp4,.mov,.webm,video/*" className="hidden"
                     onChange={handleVideoUpload} disabled={videoUploading} />
                 </label>
                 <button type="button" onClick={() => setVideoUrl('')}
-                  className="text-xs text-[#7a5060] hover:text-red-500 transition-colors flex items-center gap-1">
+                  className="text-xs text-[#4A5E55] hover:text-red-500 transition-colors flex items-center gap-1">
                   <X className="h-3 w-3" />Remove
                 </button>
               </div>
@@ -192,19 +192,19 @@ export default function PromptForm({ categories, prompt }: Props) {
           ) : (
             <label className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed cursor-pointer transition-all py-10 ${
               videoUploading
-                ? 'border-[#c9829e] bg-[#c9829e]/5 cursor-not-allowed'
-                : 'border-[#edddd4] hover:border-[#e8b4c8] hover:bg-[#fff0eb]'
+                ? 'border-[#B58563] bg-[#B58563]/5 cursor-not-allowed'
+                : 'border-[#D4C9B0] hover:border-[#D4C9B0] hover:bg-[#EDE7D6]'
             }`}>
               {videoUploading ? (
                 <>
-                  <Loader2 className="h-8 w-8 text-[#c9829e] animate-spin" />
-                  <span className="text-sm text-[#7a5060]">Uploading video…</span>
+                  <Loader2 className="h-8 w-8 text-[#B58563] animate-spin" />
+                  <span className="text-sm text-[#4A5E55]">Uploading video…</span>
                 </>
               ) : (
                 <>
-                  <Video className="h-8 w-8 text-[#c5adb8]" />
-                  <span className="text-sm font-medium text-[#7a5060]">Upload Motion Video</span>
-                  <span className="text-xs text-[#c5adb8]">MP4, MOV, WEBM · drag & drop or click</span>
+                  <Video className="h-8 w-8 text-[#4A5E55]" />
+                  <span className="text-sm font-medium text-[#4A5E55]">Upload Motion Video</span>
+                  <span className="text-xs text-[#4A5E55]">MP4, MOV, WEBM · drag & drop or click</span>
                 </>
               )}
               <input type="file" accept=".mp4,.mov,.webm,video/*" className="hidden"
@@ -224,7 +224,7 @@ export default function PromptForm({ categories, prompt }: Props) {
           {isEdit ? 'Save Changes' : 'Create Prompt'}
         </button>
         <button type="button" onClick={() => router.push('/admin/prompts')}
-          className="px-6 py-3 rounded-[30px] font-medium border border-[#edddd4] text-[#7a5060] hover:text-[#3d2535] hover:border-[#c9829e] transition-colors">
+          className="px-6 py-3 rounded-[30px] font-medium border border-[#D4C9B0] text-[#4A5E55] hover:text-[#0E1A14] hover:border-[#B58563] transition-colors">
           Cancel
         </button>
       </div>

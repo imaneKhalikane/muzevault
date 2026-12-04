@@ -68,7 +68,7 @@ function CheckBox({ checked, indeterminate = false, onChange }: {
   return (
     <button onClick={onChange} type="button" className="flex-shrink-0">
       <div className={`h-4 w-4 rounded border-2 flex items-center justify-center transition-colors ${
-        checked || indeterminate ? 'bg-[#c9829e] border-[#c9829e]' : 'border-[#edddd4] bg-[#fdf8f5] hover:border-[#c9829e]'
+        checked || indeterminate ? 'bg-[#B58563] border-[#B58563]' : 'border-[#D4C9B0] bg-[#F5EFE3] hover:border-[#B58563]'
       }`}>
         {checked && (
           <svg className="h-2.5 w-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -92,7 +92,7 @@ function MotionBadge({ hasMotion, small = false }: { hasMotion: boolean; small?:
       {small ? 'Motion' : 'Has motion'}
     </span>
   ) : (
-    <span className={`${base} bg-[#fff0eb] text-[#c9829e] border border-[#e8b4c8]`}>
+    <span className={`${base} bg-[#EDE7D6] text-[#B58563] border border-[#D4C9B0]`}>
       <Video className={small ? 'h-2.5 w-2.5' : 'h-3 w-3'} />
       {small ? 'No motion' : 'No motion'}
     </span>
@@ -151,7 +151,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
   const [results, setResults] = useState<GenerationResult[]>([])
   const [saving, setSaving] = useState(false)
 
-  const inputClass = 'w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm resize-y'
+  const inputClass = 'w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm resize-y'
 
   async function startGeneration() {
     const targets = prompts.filter((p) => selected.has(p.id) && !p.motion_prompt)
@@ -247,18 +247,18 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
     <>
       {/* ── VIEW TOGGLE + COUNT ─────────────────────────────────────────── */}
       <div className="flex items-center justify-between mb-4">
-        <p className="text-sm text-[#7a5060]">
+        <p className="text-sm text-[#4A5E55]">
           {filtered.length}{filtered.length !== prompts.length ? ` of ${prompts.length}` : ''} prompt{filtered.length !== 1 ? 's' : ''}
           {selected.size > 0 && (
-            <span className="ml-2 text-[#c9829e] font-medium">· {selected.size} selected</span>
+            <span className="ml-2 text-[#B58563] font-medium">· {selected.size} selected</span>
           )}
         </p>
-        <div className="flex items-center gap-1 bg-[#fff0eb] border border-[#edddd4] rounded-xl p-1">
+        <div className="flex items-center gap-1 bg-[#EDE7D6] border border-[#D4C9B0] rounded-xl p-1">
           <button
             onClick={() => switchView('list')}
             title="List view"
             className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
-              view === 'list' ? 'bg-[#c9829e] text-white shadow-sm' : 'text-[#7a5060] hover:text-[#3d2535]'
+              view === 'list' ? 'bg-[#B58563] text-white shadow-sm' : 'text-[#4A5E55] hover:text-[#0E1A14]'
             }`}
           >
             <List className="h-4 w-4" />
@@ -267,7 +267,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
             onClick={() => switchView('grid')}
             title="Grid view"
             className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
-              view === 'grid' ? 'bg-[#c9829e] text-white shadow-sm' : 'text-[#7a5060] hover:text-[#3d2535]'
+              view === 'grid' ? 'bg-[#B58563] text-white shadow-sm' : 'text-[#4A5E55] hover:text-[#0E1A14]'
             }`}
           >
             <LayoutGrid className="h-4 w-4" />
@@ -295,13 +295,13 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                 type="button"
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
                   filterCategory === f.id
-                    ? 'bg-[#c9829e] border-[#c9829e] text-white shadow-sm'
-                    : 'bg-[#fdf8f5] border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535]'
+                    ? 'bg-[#B58563] border-[#B58563] text-white shadow-sm'
+                    : 'bg-[#F5EFE3] border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14]'
                 }`}
               >
                 {f.name}
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
-                  filterCategory === f.id ? 'bg-white/25 text-white' : 'bg-[#edddd4] text-[#7a5060]'
+                  filterCategory === f.id ? 'bg-white/25 text-white' : 'bg-[#D4C9B0] text-[#4A5E55]'
                 }`}>
                   {f.count}
                 </span>
@@ -315,7 +315,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
               filterMotion
                 ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                : 'bg-[#fdf8f5] border-[#edddd4] text-[#7a5060] hover:border-emerald-400 hover:text-emerald-600'
+                : 'bg-[#F5EFE3] border-[#D4C9B0] text-[#4A5E55] hover:border-emerald-400 hover:text-emerald-600'
             }`}
           >
             <Video className="h-3 w-3" />
@@ -326,11 +326,11 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
       {/* ── LIST VIEW ───────────────────────────────────────────────────── */}
       {view === 'list' && (
-        <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl overflow-hidden">
+        <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl overflow-hidden">
           {filtered.length > 0 ? (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#edddd4] text-[#7a5060]">
+                <tr className="border-b border-[#D4C9B0] text-[#4A5E55]">
                   <th className="px-4 py-3 w-10">
                     <CheckBox
                       checked={allSelected}
@@ -352,44 +352,44 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                   return (
                     <tr
                       key={p.id}
-                      className={`transition-colors ${i < filtered.length - 1 ? 'border-b border-[#edddd4]/60' : ''} ${isSelected ? 'bg-[#c9829e]/5' : ''}`}
+                      className={`transition-colors ${i < filtered.length - 1 ? 'border-b border-[#D4C9B0]/60' : ''} ${isSelected ? 'bg-[#B58563]/5' : ''}`}
                     >
                       <td className="px-4 py-3">
                         <CheckBox checked={isSelected} onChange={() => toggleOne(p.id)} />
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-12 w-12 rounded-lg overflow-hidden bg-[#fde8de] flex-shrink-0">
+                          <div className="relative h-12 w-12 rounded-lg overflow-hidden bg-[#EDE7D6] flex-shrink-0">
                             {p.image_url
                               ? <img src={p.image_url} alt={p.title} className="absolute inset-0 w-full h-full object-cover" />
                               : <span className="flex h-full w-full items-center justify-center text-xl">🎭</span>}
                           </div>
-                          <span className="font-medium text-[#3d2535] truncate max-w-[150px]">{p.title}</span>
+                          <span className="font-medium text-[#0E1A14] truncate max-w-[150px]">{p.title}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[#7a5060] hidden md:table-cell">
+                      <td className="px-4 py-3 text-[#4A5E55] hidden md:table-cell">
                         {p.category?.name ?? '—'}
                       </td>
                       <td className="px-4 py-3 hidden lg:table-cell">
                         <div className="flex flex-wrap gap-1">
                           {p.tags?.slice(0, 2).map((tag) => (
-                            <span key={tag} className="bg-[#fdf8f5] border border-[#edddd4] text-[#7a5060] text-xs px-2 py-0.5 rounded-full">{tag}</span>
+                            <span key={tag} className="bg-[#F5EFE3] border border-[#D4C9B0] text-[#4A5E55] text-xs px-2 py-0.5 rounded-full">{tag}</span>
                           ))}
                           {(p.tags?.length ?? 0) > 2 && (
-                            <span className="text-xs text-[#c5adb8]">+{p.tags!.length - 2}</span>
+                            <span className="text-xs text-[#4A5E55]">+{p.tags!.length - 2}</span>
                           )}
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <MotionBadge hasMotion={!!p.motion_prompt} />
                       </td>
-                      <td className="px-4 py-3 text-[#7a5060] text-xs hidden sm:table-cell">
+                      <td className="px-4 py-3 text-[#4A5E55] text-xs hidden sm:table-cell">
                         {new Date(p.created_at).toLocaleDateString()}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-2">
                           <Link href={`/admin/prompts/${p.id}/edit`}
-                            className="h-8 w-8 rounded-lg bg-[#fdf8f5] border border-[#edddd4] flex items-center justify-center text-[#7a5060] hover:text-[#c9829e] hover:border-[#e8b4c8] transition-colors">
+                            className="h-8 w-8 rounded-lg bg-[#F5EFE3] border border-[#D4C9B0] flex items-center justify-center text-[#4A5E55] hover:text-[#B58563] hover:border-[#D4C9B0] transition-colors">
                             <Pencil className="h-3.5 w-3.5" />
                           </Link>
                           <DeletePromptButton id={p.id} />
@@ -401,7 +401,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
               </tbody>
             </table>
           ) : (
-            <div className="text-center py-16 text-[#7a5060]">
+            <div className="text-center py-16 text-[#4A5E55]">
               <p className="font-heading text-xl font-light mb-4">No prompts yet.</p>
               <Link href="/admin/prompts/new" className="btn-gradient inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white">
                 Add your first prompt
@@ -423,7 +423,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                   indeterminate={someSelected && !allSelected}
                   onChange={toggleAll}
                 />
-                <span className="text-xs text-[#7a5060]">
+                <span className="text-xs text-[#4A5E55]">
                   {allSelected ? 'Deselect all' : 'Select all'}
                 </span>
               </div>
@@ -433,12 +433,12 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                   return (
                     <div
                       key={p.id}
-                      className={`group bg-[#fff0eb] border-2 rounded-2xl overflow-hidden transition-all ${
-                        isSelected ? 'border-[#c9829e] shadow-md shadow-[#c9829e]/10' : 'border-[#edddd4] hover:border-[#e8b4c8]'
+                      className={`group bg-[#EDE7D6] border-2 rounded-2xl overflow-hidden transition-all ${
+                        isSelected ? 'border-[#B58563] shadow-md shadow-[#B58563]/10' : 'border-[#D4C9B0] hover:border-[#D4C9B0]'
                       }`}
                     >
                       {/* Image */}
-                      <div className="relative aspect-square bg-[#fde8de]">
+                      <div className="relative aspect-square bg-[#EDE7D6]">
                         {p.image_url
                           ? <img src={p.image_url} alt={p.title} className="absolute inset-0 w-full h-full object-cover" />
                           : <span className="flex h-full w-full items-center justify-center text-4xl">🎭</span>}
@@ -447,7 +447,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                         <div className="absolute top-2 left-2">
                           <button onClick={() => toggleOne(p.id)} type="button">
                             <div className={`h-5 w-5 rounded border-2 flex items-center justify-center transition-colors shadow-sm ${
-                              isSelected ? 'bg-[#c9829e] border-[#c9829e]' : 'bg-white/80 border-white/60 hover:border-[#c9829e]'
+                              isSelected ? 'bg-[#B58563] border-[#B58563]' : 'bg-white/80 border-white/60 hover:border-[#B58563]'
                             }`}>
                               {isSelected && (
                                 <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -461,10 +461,10 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
                       {/* Card body */}
                       <div className="p-3 space-y-2">
-                        <p className="font-medium text-[#3d2535] text-sm truncate leading-tight">{p.title}</p>
+                        <p className="font-medium text-[#0E1A14] text-sm truncate leading-tight">{p.title}</p>
                         <div className="flex flex-wrap items-center gap-1.5">
                           {p.category?.name && (
-                            <span className="bg-[#e8b4c8]/30 text-[#c9829e] border border-[#e8b4c8] text-[10px] font-medium px-2 py-0.5 rounded-full">
+                            <span className="bg-[#D4C9B0]/30 text-[#B58563] border border-[#D4C9B0] text-[10px] font-medium px-2 py-0.5 rounded-full">
                               {p.category.name}
                             </span>
                           )}
@@ -472,10 +472,10 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                         </div>
 
                         {/* Action row */}
-                        <div className="flex items-center gap-1 pt-1.5 border-t border-[#edddd4]">
+                        <div className="flex items-center gap-1 pt-1.5 border-t border-[#D4C9B0]">
                           <Link
                             href={`/admin/prompts/${p.id}/edit`}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-[#7a5060] hover:text-[#c9829e] hover:bg-[#fde8de] transition-colors"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-[#4A5E55] hover:text-[#B58563] hover:bg-[#EDE7D6] transition-colors"
                           >
                             <Pencil className="h-3 w-3" />Edit
                           </Link>
@@ -490,7 +490,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
               </div>
             </>
           ) : (
-            <div className="text-center py-16 text-[#7a5060] bg-[#fff0eb] border border-[#edddd4] rounded-2xl">
+            <div className="text-center py-16 text-[#4A5E55] bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl">
               <p className="font-heading text-xl font-light mb-4">No prompts yet.</p>
               <Link href="/admin/prompts/new" className="btn-gradient inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white">
                 Add your first prompt
@@ -503,14 +503,14 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
       {/* ── FLOATING ACTION BAR ─────────────────────────────────────────── */}
       {selected.size > 0 && modal === 'idle' && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
-          <div className="flex items-center gap-3 bg-white border-2 border-[#c9829e] rounded-2xl shadow-xl shadow-[#c9829e]/15 px-5 py-3">
-            <span className="text-sm font-medium text-[#3d2535] whitespace-nowrap">
+          <div className="flex items-center gap-3 bg-white border-2 border-[#B58563] rounded-2xl shadow-xl shadow-[#B58563]/15 px-5 py-3">
+            <span className="text-sm font-medium text-[#0E1A14] whitespace-nowrap">
               {selected.size} prompt{selected.size !== 1 ? 's' : ''} selected
             </span>
-            <button onClick={() => setSelected(new Set())} className="text-[#c5adb8] hover:text-[#7a5060] transition-colors flex-shrink-0">
+            <button onClick={() => setSelected(new Set())} className="text-[#4A5E55] hover:text-[#4A5E55] transition-colors flex-shrink-0">
               <X className="h-4 w-4" />
             </button>
-            <div className="w-px h-5 bg-[#edddd4] flex-shrink-0" />
+            <div className="w-px h-5 bg-[#D4C9B0] flex-shrink-0" />
 
             {/* Generate Motion — only shown if any selected prompt lacks motion */}
             {selectedWithoutMotion.length > 0 && (
@@ -529,7 +529,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
             {/* Bulk Edit */}
             <button
               onClick={() => { setBulkApplyCategory(false); setBulkCategoryId(''); setBulkTags([]); setBulkTagInput(''); setBulkTagMode('add'); setModal('bulkEdit') }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-[30px] text-xs font-semibold border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-[30px] text-xs font-semibold border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] transition-colors whitespace-nowrap"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />Bulk Edit
             </button>
@@ -547,25 +547,25 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
       {/* ── PROGRESS MODAL ─────────────────────────────────────────────── */}
       {modal === 'generating' && (
-        <div className="fixed inset-0 z-50 bg-[#3d2535]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0E1A14]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center">
-            <Sparkles className="h-10 w-10 text-[#c9829e] mx-auto mb-4" />
-            <h2 className="font-heading text-2xl font-light text-[#3d2535] mb-1">Generating Motion Prompts</h2>
-            <p className="text-sm text-[#7a5060] mb-6">{genProgress.current} / {genProgress.total} complete</p>
-            <div className="w-full bg-[#edddd4] rounded-full h-3 mb-6 overflow-hidden">
+            <Sparkles className="h-10 w-10 text-[#B58563] mx-auto mb-4" />
+            <h2 className="font-heading text-2xl font-light text-[#0E1A14] mb-1">Generating Motion Prompts</h2>
+            <p className="text-sm text-[#4A5E55] mb-6">{genProgress.current} / {genProgress.total} complete</p>
+            <div className="w-full bg-[#D4C9B0] rounded-full h-3 mb-6 overflow-hidden">
               <div className="h-3 rounded-full transition-all duration-500"
-                style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #c9829e, #d4a574)' }} />
+                style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #B58563, #B58563)' }} />
             </div>
             {currentItem && (
-              <div className="flex items-center gap-4 bg-[#fff0eb] border border-[#edddd4] rounded-xl p-3 text-left">
-                <div className="relative h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 bg-[#fde8de]">
+              <div className="flex items-center gap-4 bg-[#EDE7D6] border border-[#D4C9B0] rounded-xl p-3 text-left">
+                <div className="relative h-14 w-14 rounded-lg overflow-hidden flex-shrink-0 bg-[#EDE7D6]">
                   {currentItem.image_url && <img src={currentItem.image_url} alt={currentItem.title} className="absolute inset-0 w-full h-full object-cover" />}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-[#7a5060] mb-0.5">Processing</p>
-                  <p className="text-sm font-medium text-[#3d2535] truncate">{currentItem.title}</p>
+                  <p className="text-xs text-[#4A5E55] mb-0.5">Processing</p>
+                  <p className="text-sm font-medium text-[#0E1A14] truncate">{currentItem.title}</p>
                 </div>
-                <Loader2 className="h-5 w-5 text-[#c9829e] animate-spin flex-shrink-0 ml-auto" />
+                <Loader2 className="h-5 w-5 text-[#B58563] animate-spin flex-shrink-0 ml-auto" />
               </div>
             )}
           </div>
@@ -574,32 +574,32 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
       {/* ── REVIEW MODAL ───────────────────────────────────────────────── */}
       {modal === 'review' && (
-        <div className="fixed inset-0 z-50 bg-[#3d2535]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0E1A14]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#edddd4]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#D4C9B0]">
               <div>
-                <h2 className="font-heading text-xl font-light text-[#3d2535]">Review Generated Motion Prompts</h2>
-                <p className="text-xs text-[#7a5060] mt-0.5">
+                <h2 className="font-heading text-xl font-light text-[#0E1A14]">Review Generated Motion Prompts</h2>
+                <p className="text-xs text-[#4A5E55] mt-0.5">
                   {results.filter((r) => !r.error).length} of {results.length} generated. Uncheck any to skip.
                 </p>
               </div>
-              <button onClick={() => setModal('idle')} className="h-8 w-8 rounded-lg hover:bg-[#fff0eb] flex items-center justify-center text-[#7a5060] transition-colors">
+              <button onClick={() => setModal('idle')} className="h-8 w-8 rounded-lg hover:bg-[#EDE7D6] flex items-center justify-center text-[#4A5E55] transition-colors">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {results.map((result) => (
                 <div key={result.prompt.id}
-                  className={`border rounded-xl overflow-hidden transition-opacity ${result.include ? 'border-[#edddd4]' : 'border-[#edddd4]/40 opacity-50'}`}>
+                  className={`border rounded-xl overflow-hidden transition-opacity ${result.include ? 'border-[#D4C9B0]' : 'border-[#D4C9B0]/40 opacity-50'}`}>
                   <div className="flex gap-0">
-                    <div className="relative w-28 shrink-0 min-h-[120px] bg-[#fde8de]">
+                    <div className="relative w-28 shrink-0 min-h-[120px] bg-[#EDE7D6]">
                       {result.prompt.image_url && <img src={result.prompt.image_url} alt={result.prompt.title} className="absolute inset-0 w-full h-full object-cover" />}
                       <button
                         onClick={() => !result.error && updateResult(result.prompt.id, { include: !result.include })}
                         disabled={!!result.error}
                         className="absolute top-2 left-2"
                       >
-                        <div className={`h-5 w-5 rounded border-2 flex items-center justify-center shadow-sm ${result.include && !result.error ? 'bg-[#c9829e] border-[#c9829e]' : 'bg-white/80 border-white'}`}>
+                        <div className={`h-5 w-5 rounded border-2 flex items-center justify-center shadow-sm ${result.include && !result.error ? 'bg-[#B58563] border-[#B58563]' : 'bg-white/80 border-white'}`}>
                           {result.include && !result.error && (
                             <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -609,7 +609,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                       </button>
                     </div>
                     <div className="flex-1 p-4">
-                      <p className="text-xs font-semibold text-[#3d2535] mb-2 truncate">{result.prompt.title}</p>
+                      <p className="text-xs font-semibold text-[#0E1A14] mb-2 truncate">{result.prompt.title}</p>
                       {result.error ? (
                         <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                           <AlertCircle className="h-4 w-4 text-red-500 flex-shrink-0 mt-0.5" />
@@ -625,13 +625,13 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                 </div>
               ))}
             </div>
-            <div className="px-6 py-4 border-t border-[#edddd4] flex items-center justify-between gap-4">
-              <p className="text-xs text-[#7a5060]">
+            <div className="px-6 py-4 border-t border-[#D4C9B0] flex items-center justify-between gap-4">
+              <p className="text-xs text-[#4A5E55]">
                 {results.filter((r) => r.include && !r.error).length} motion prompt{results.filter((r) => r.include && !r.error).length !== 1 ? 's' : ''} will be saved
               </p>
               <div className="flex gap-3">
                 <button onClick={() => setModal('idle')}
-                  className="px-5 py-2.5 rounded-[30px] text-sm font-medium border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] transition-colors">
+                  className="px-5 py-2.5 rounded-[30px] text-sm font-medium border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] transition-colors">
                   Discard
                 </button>
                 <button onClick={saveMotionResults}
@@ -647,21 +647,21 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
       {/* ── DELETE CONFIRMATION MODAL ───────────────────────────────────── */}
       {modal === 'delete' && (
-        <div className="fixed inset-0 z-50 bg-[#3d2535]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0E1A14]/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-7">
             <div className="h-12 w-12 rounded-full bg-red-50 border border-red-100 flex items-center justify-center mx-auto mb-5">
               <Trash2 className="h-6 w-6 text-red-500" />
             </div>
-            <h2 className="font-heading text-xl font-light text-[#3d2535] text-center mb-2">
+            <h2 className="font-heading text-xl font-light text-[#0E1A14] text-center mb-2">
               Delete {selected.size} Prompt{selected.size !== 1 ? 's' : ''}?
             </h2>
-            <p className="text-sm text-[#7a5060] text-center leading-relaxed mb-6">
+            <p className="text-sm text-[#4A5E55] text-center leading-relaxed mb-6">
               Are you sure you want to delete {selected.size} prompt{selected.size !== 1 ? 's' : ''}?
               <br />This cannot be undone.
             </p>
             <div className="flex gap-3">
               <button onClick={() => setModal('idle')}
-                className="flex-1 px-4 py-2.5 rounded-[30px] text-sm font-medium border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] transition-colors">
+                className="flex-1 px-4 py-2.5 rounded-[30px] text-sm font-medium border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] transition-colors">
                 Cancel
               </button>
               <button onClick={deleteSelected} disabled={deleting}
@@ -680,21 +680,21 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 z-40 bg-[#3d2535]/20 backdrop-blur-[2px]"
+            className="fixed inset-0 z-40 bg-[#0E1A14]/20 backdrop-blur-[2px]"
             onClick={() => setModal('idle')}
           />
           {/* Slide-in panel */}
           <div className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-[420px] bg-white shadow-2xl flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[#edddd4]">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-[#D4C9B0]">
               <div>
-                <h2 className="font-heading text-xl font-light text-[#3d2535]">Bulk Edit</h2>
-                <p className="text-xs text-[#7a5060] mt-0.5">
+                <h2 className="font-heading text-xl font-light text-[#0E1A14]">Bulk Edit</h2>
+                <p className="text-xs text-[#4A5E55] mt-0.5">
                   {selected.size} prompt{selected.size !== 1 ? 's' : ''} selected
                 </p>
               </div>
               <button onClick={() => setModal('idle')}
-                className="h-8 w-8 rounded-lg hover:bg-[#fff0eb] flex items-center justify-center text-[#7a5060] transition-colors">
+                className="h-8 w-8 rounded-lg hover:bg-[#EDE7D6] flex items-center justify-center text-[#4A5E55] transition-colors">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -707,7 +707,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                 <div className="flex items-center gap-3">
                   <button onClick={() => setBulkApplyCategory((v) => !v)} type="button">
                     <div className={`h-4 w-4 rounded border-2 flex items-center justify-center transition-colors ${
-                      bulkApplyCategory ? 'bg-[#c9829e] border-[#c9829e]' : 'border-[#edddd4] bg-[#fdf8f5] hover:border-[#c9829e]'
+                      bulkApplyCategory ? 'bg-[#B58563] border-[#B58563]' : 'border-[#D4C9B0] bg-[#F5EFE3] hover:border-[#B58563]'
                     }`}>
                       {bulkApplyCategory && (
                         <svg className="h-2.5 w-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -716,14 +716,14 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                       )}
                     </div>
                   </button>
-                  <label className="text-sm font-medium text-[#3d2535]">Update Category</label>
-                  <span className="text-xs text-[#c5adb8]">Apply to all</span>
+                  <label className="text-sm font-medium text-[#0E1A14]">Update Category</label>
+                  <span className="text-xs text-[#4A5E55]">Apply to all</span>
                 </div>
                 {bulkApplyCategory && (
                   <select
                     value={bulkCategoryId}
                     onChange={(e) => setBulkCategoryId(e.target.value)}
-                    className="w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] focus:outline-none focus:border-[#c9829e] transition-colors text-sm"
+                    className="w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] focus:outline-none focus:border-[#B58563] transition-colors text-sm"
                   >
                     <option value="">No category</option>
                     {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -733,7 +733,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
 
               {/* ── Tags ── */}
               <div className="space-y-3">
-                <label className="block text-sm font-medium text-[#3d2535]">Update Tags</label>
+                <label className="block text-sm font-medium text-[#0E1A14]">Update Tags</label>
 
                 {/* Mode toggle */}
                 <div className="flex gap-2">
@@ -741,8 +741,8 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                     <button key={mode} onClick={() => setBulkTagMode(mode)} type="button"
                       className={`flex-1 py-2 rounded-xl text-xs font-medium transition-all border-2 ${
                         bulkTagMode === mode
-                          ? 'bg-[#c9829e] border-[#c9829e] text-white'
-                          : 'bg-[#fdf8f5] border-[#edddd4] text-[#7a5060] hover:border-[#c9829e]'
+                          ? 'bg-[#B58563] border-[#B58563] text-white'
+                          : 'bg-[#F5EFE3] border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563]'
                       }`}>
                       {mode === 'add' ? 'Add to existing' : 'Replace all tags'}
                     </button>
@@ -756,8 +756,8 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                       onClick={() => !bulkTags.includes(tag) && setBulkTags((prev) => [...prev, tag])}
                       className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors border ${
                         bulkTags.includes(tag)
-                          ? 'bg-[#3d2535] text-white border-[#3d2535]'
-                          : 'bg-[#fdf8f5] border-[#edddd4] text-[#7a5060] hover:border-[#c9829e]'
+                          ? 'bg-[#0E1A14] text-white border-[#0E1A14]'
+                          : 'bg-[#F5EFE3] border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563]'
                       }`}>
                       {tag}
                     </button>
@@ -770,10 +770,10 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                     onChange={(e) => setBulkTagInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addBulkTag(bulkTagInput))}
                     placeholder="Add custom tag…"
-                    className="flex-1 bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-2.5 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm"
+                    className="flex-1 bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-2.5 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm"
                   />
                   <button type="button" onClick={() => addBulkTag(bulkTagInput)}
-                    className="px-4 py-2.5 rounded-xl bg-[#fff0eb] border border-[#edddd4] text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+                    className="px-4 py-2.5 rounded-xl bg-[#EDE7D6] border border-[#D4C9B0] text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
                     Add
                   </button>
                 </div>
@@ -782,7 +782,7 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
                 {bulkTags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {bulkTags.map((t) => (
-                      <span key={t} className="flex items-center gap-1 bg-[#c9829e]/10 text-[#c9829e] text-xs px-2 py-1 rounded-lg">
+                      <span key={t} className="flex items-center gap-1 bg-[#B58563]/10 text-[#B58563] text-xs px-2 py-1 rounded-lg">
                         {t}
                         <button type="button" onClick={() => setBulkTags((prev) => prev.filter((x) => x !== t))}>×</button>
                       </span>
@@ -792,16 +792,16 @@ export default function PromptsTable({ prompts }: { prompts: PromptRow[] }) {
               </div>
 
               {/* Info note */}
-              <div className="bg-[#fff0eb] border border-[#edddd4] rounded-xl p-4 text-xs text-[#7a5060]">
-                <p className="font-medium text-[#3d2535] mb-1">Only checked fields will be updated</p>
+              <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-xl p-4 text-xs text-[#4A5E55]">
+                <p className="font-medium text-[#0E1A14] mb-1">Only checked fields will be updated</p>
                 <p>Image prompts and motion prompts can only be edited individually from each prompt&apos;s edit page.</p>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-[#edddd4] flex gap-3">
+            <div className="px-6 py-4 border-t border-[#D4C9B0] flex gap-3">
               <button onClick={() => setModal('idle')}
-                className="flex-1 px-4 py-2.5 rounded-[30px] text-sm font-medium border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] transition-colors">
+                className="flex-1 px-4 py-2.5 rounded-[30px] text-sm font-medium border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] transition-colors">
                 Cancel
               </button>
               <button

@@ -21,7 +21,7 @@ export default function DeletePromptButton({ id }: { id: string }) {
     <button
       onClick={handleDelete}
       disabled={loading}
-      className="h-8 w-8 rounded-lg bg-[#fdf8f5] border border-[#edddd4] flex items-center justify-center text-[#7a5060] hover:text-red-500 hover:border-red-300 hover:bg-red-50 transition-colors disabled:opacity-50"
+      className="h-8 w-8 rounded-lg bg-[#F5EFE3] border border-[#D4C9B0] flex items-center justify-center text-[#4A5E55] hover:text-red-500 hover:border-red-300 hover:bg-red-50 transition-colors disabled:opacity-50"
     >
       {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
     </button>

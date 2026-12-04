@@ -31,7 +31,7 @@ export default function LibraryClient({ categories, prompts }: Props) {
 
   const filtered = useMemo(() => {
     let result = activeCategory === 'all'
-      ? prompts
+      ? prompts.filter((p) => p.category?.slug !== 'hairstyle')
       : prompts.filter((p) => p.category?.slug === activeCategory)
     if (filterMotion) result = result.filter((p) => !!p.motion_prompt)
     return result
@@ -57,16 +57,16 @@ export default function LibraryClient({ categories, prompts }: Props) {
         </div>
 
         {/* Fade to background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#fdf8f5]/20 to-[#fdf8f5]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#F5EFE3]/20 to-[#F5EFE3]" />
 
         {/* Profile card — bottom left */}
         <div className="absolute bottom-4 left-6 flex items-center gap-3">
-          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#c9829e] to-[#d4a574] border-2 border-white/60 flex items-center justify-center text-lg font-bold text-white shadow-md">
-            S
+          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#1A3A2E] to-[#B58563] border-2 border-white/60 flex items-center justify-center text-lg font-bold text-white shadow-md">
+            C
           </div>
           <div>
-            <p className="font-heading font-semibold text-[#3d2535] text-sm drop-shadow">Solène</p>
-            <p className="text-xs text-[#7a5060]">AI Creator | AI Founder</p>
+            <p className="font-heading font-black text-[#0E1A14] text-sm drop-shadow">Clara</p>
+            <p className="text-xs text-[#4A5E55]">AI Creator | AI Founder</p>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export default function LibraryClient({ categories, prompts }: Props) {
           href="https://www.instagram.com/iamsolene.ai/"
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-4 right-6 flex items-center gap-1.5 text-xs text-[#c9829e] bg-[#fdf8f5]/70 backdrop-blur-sm rounded-full px-3 py-1.5 border border-[#e8b4c8] hover:bg-[#fff0eb] transition-colors"
+          className="absolute top-4 right-6 flex items-center gap-1.5 text-xs text-[#B58563] bg-[#F5EFE3]/70 backdrop-blur-sm rounded-full px-3 py-1.5 border border-[#D4C9B0] hover:bg-[#EDE7D6] transition-colors"
         >
           <Instagram className="h-3.5 w-3.5" />
           @iamsolene.ai
@@ -94,8 +94,8 @@ export default function LibraryClient({ categories, prompts }: Props) {
               onClick={() => { setFilterMotion((v) => !v); setModalIndex(null) }}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[30px] text-sm font-medium transition-all border ${
                 filterMotion
-                  ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                  : 'bg-transparent border-[#edddd4] text-[#7a5060] hover:border-emerald-400 hover:text-emerald-600'
+                  ? 'bg-[#1A3A2E] border-[#1A3A2E] text-white shadow-sm'
+                  : 'bg-transparent border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14]'
               }`}
             >
               <Video className="h-3.5 w-3.5" />
@@ -105,8 +105,8 @@ export default function LibraryClient({ categories, prompts }: Props) {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-24 text-[#7a5060]">
-            <p className="font-heading text-2xl font-light">No prompts in this category yet.</p>
+          <div className="text-center py-24 text-[#4A5E55]">
+            <p className="font-heading text-2xl font-black">No prompts in this category yet.</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">

@@ -18,22 +18,22 @@ export default async function AdminDashboard() {
 
   return (
     <div className="p-8">
-      <h1 className="font-heading text-3xl font-light text-[#3d2535] mb-8">Dashboard</h1>
+      <h1 className="font-heading text-3xl font-black text-[#0E1A14] mb-8">Dashboard</h1>
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
         {[
-          { icon: FileText, label: 'Total Prompts', value: promptCount ?? 0, color: 'text-[#c9829e]', bg: 'bg-[#c9829e]/10' },
-          { icon: Tag, label: 'Total Categories', value: categoryCount ?? 0, color: 'text-[#d4a574]', bg: 'bg-[#d4a574]/10' },
-          { icon: Clock, label: 'Latest Upload', value: latestDate, color: 'text-[#e8b4c8]', bg: 'bg-[#e8b4c8]/20', small: true },
+          { icon: FileText, label: 'Total Prompts', value: promptCount ?? 0, color: 'text-[#1A3A2E]', bg: 'bg-[#1A3A2E]/10' },
+          { icon: Tag, label: 'Total Categories', value: categoryCount ?? 0, color: 'text-[#B58563]', bg: 'bg-[#B58563]/10' },
+          { icon: Clock, label: 'Latest Upload', value: latestDate, color: 'text-[#4A5E55]', bg: 'bg-[#4A5E55]/10', small: true },
         ].map(({ icon: Icon, label, value, color, bg, small }) => (
-          <div key={label} className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-6 flex items-center gap-4">
+          <div key={label} className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-6 flex items-center gap-4">
             <div className={`h-12 w-12 rounded-xl ${bg} flex items-center justify-center`}>
               <Icon className={`h-6 w-6 ${color}`} />
             </div>
             <div>
-              <p className={`font-heading ${small ? 'text-lg' : 'text-3xl'} font-light text-[#3d2535]`}>{value}</p>
-              <p className="text-sm text-[#7a5060]">{label}</p>
+              <p className={`font-heading ${small ? 'text-lg' : 'text-3xl'} font-black text-[#0E1A14]`}>{value}</p>
+              <p className="text-sm text-[#4A5E55]">{label}</p>
             </div>
           </div>
         ))}
@@ -41,12 +41,12 @@ export default async function AdminDashboard() {
 
       {/* Recent prompts */}
       <div>
-        <h2 className="font-heading text-xl font-light text-[#3d2535] mb-4">Recent Prompts</h2>
-        <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl overflow-hidden">
+        <h2 className="font-heading text-xl font-black text-[#0E1A14] mb-4">Recent Prompts</h2>
+        <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl overflow-hidden">
           {recentPrompts && recentPrompts.length > 0 ? (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#edddd4] text-[#7a5060]">
+                <tr className="border-b border-[#D4C9B0] text-[#4A5E55]">
                   <th className="text-left px-5 py-3 font-medium">Prompt</th>
                   <th className="text-left px-5 py-3 font-medium hidden md:table-cell">Category</th>
                   <th className="text-left px-5 py-3 font-medium hidden lg:table-cell">Date</th>
@@ -54,23 +54,23 @@ export default async function AdminDashboard() {
               </thead>
               <tbody>
                 {recentPrompts.map((p, i) => (
-                  <tr key={p.id} className={i < recentPrompts.length - 1 ? 'border-b border-[#edddd4]/60' : ''}>
+                  <tr key={p.id} className={i < recentPrompts.length - 1 ? 'border-b border-[#D4C9B0]/60' : ''}>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="relative h-10 w-10 rounded-lg overflow-hidden bg-[#fde8de] flex-shrink-0">
+                        <div className="relative h-10 w-10 rounded-lg overflow-hidden bg-[#D4C9B0] flex-shrink-0">
                           {p.image_url ? (
                             <img src={p.image_url} alt={p.title} className="absolute inset-0 w-full h-full object-cover" />
                           ) : (
                             <span className="flex h-full w-full items-center justify-center text-lg">🎭</span>
                           )}
                         </div>
-                        <span className="font-medium text-[#3d2535] truncate max-w-[180px]">{p.title}</span>
+                        <span className="font-medium text-[#0E1A14] truncate max-w-[180px]">{p.title}</span>
                       </div>
                     </td>
-                    <td className="px-5 py-3 text-[#7a5060] hidden md:table-cell">
+                    <td className="px-5 py-3 text-[#4A5E55] hidden md:table-cell">
                       {(p.category as { name: string } | null)?.name ?? '—'}
                     </td>
-                    <td className="px-5 py-3 text-[#7a5060] hidden lg:table-cell">
+                    <td className="px-5 py-3 text-[#4A5E55] hidden lg:table-cell">
                       {new Date(p.created_at).toLocaleDateString()}
                     </td>
                   </tr>
@@ -78,7 +78,7 @@ export default async function AdminDashboard() {
               </tbody>
             </table>
           ) : (
-            <div className="text-center py-12 text-[#7a5060]">No prompts yet.</div>
+            <div className="text-center py-12 text-[#4A5E55]">No prompts yet.</div>
           )}
         </div>
       </div>

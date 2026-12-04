@@ -89,7 +89,7 @@ export default function BulkUploadPage() {
   const [saveError, setSaveError] = useState('')
   const [savedCount, setSavedCount] = useState(0)
 
-  const inputClass = 'w-full bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-3 text-[#3d2535] placeholder-[#c5adb8] focus:outline-none focus:border-[#c9829e] transition-colors text-sm'
+  const inputClass = 'w-full bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-3 text-[#0E1A14] placeholder-[#4A5E55] focus:outline-none focus:border-[#B58563] transition-colors text-sm'
 
   useEffect(() => {
     createClient().from('categories').select('*').order('name')
@@ -270,8 +270,8 @@ export default function BulkUploadPage() {
     return (
       <div className="p-8 max-w-5xl mx-auto">
         <div className="mb-8">
-          <h1 className="font-heading text-3xl font-light text-[#3d2535] mb-1">Bulk Upload</h1>
-          <p className="text-sm text-[#7a5060]">Upload multiple images to your library at once.</p>
+          <h1 className="font-heading text-3xl font-light text-[#0E1A14] mb-1">Bulk Upload</h1>
+          <p className="text-sm text-[#4A5E55]">Upload multiple images to your library at once.</p>
         </div>
 
         {/* Step indicator */}
@@ -281,9 +281,9 @@ export default function BulkUploadPage() {
             : ['Upload Images', 'Configure & Save']
           ).map((s, i) => (
             <div key={s} className="flex items-center gap-2">
-              <span className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold ${i === 0 ? 'bg-[#c9829e] text-white' : 'bg-[#edddd4] text-[#7a5060]'}`}>{i + 1}</span>
-              <span className={i === 0 ? 'text-[#3d2535]' : 'text-[#c5adb8]'}>{s}</span>
-              {i < (useAI ? 3 : 1) && <ChevronRight className="h-3 w-3 text-[#edddd4]" />}
+              <span className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold ${i === 0 ? 'bg-[#B58563] text-white' : 'bg-[#D4C9B0] text-[#4A5E55]'}`}>{i + 1}</span>
+              <span className={i === 0 ? 'text-[#0E1A14]' : 'text-[#4A5E55]'}>{s}</span>
+              {i < (useAI ? 3 : 1) && <ChevronRight className="h-3 w-3 text-[#D4C9B0]" />}
             </div>
           ))}
         </div>
@@ -296,12 +296,12 @@ export default function BulkUploadPage() {
           onDrop={onDrop}
           onClick={() => fileInputRef.current?.click()}
           className={`rounded-2xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all py-14 mb-6 ${
-            dragging ? 'border-[#c9829e] bg-[#c9829e]/5' : 'border-[#edddd4] hover:border-[#e8b4c8] hover:bg-[#fff0eb]'
+            dragging ? 'border-[#B58563] bg-[#B58563]/5' : 'border-[#D4C9B0] hover:border-[#D4C9B0] hover:bg-[#EDE7D6]'
           }`}
         >
-          <Upload className="h-10 w-10 text-[#c5adb8] mb-3" />
-          <p className="text-base font-medium text-[#7a5060]">Drop images here or click to browse</p>
-          <p className="text-sm text-[#c5adb8] mt-1">PNG, JPG, WEBP — multiple files at once</p>
+          <Upload className="h-10 w-10 text-[#4A5E55] mb-3" />
+          <p className="text-base font-medium text-[#4A5E55]">Drop images here or click to browse</p>
+          <p className="text-sm text-[#4A5E55] mt-1">PNG, JPG, WEBP — multiple files at once</p>
           <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden"
             onChange={(e) => { if (e.target.files) addFiles(e.target.files) }} />
         </div>
@@ -310,15 +310,15 @@ export default function BulkUploadPage() {
         {items.length > 0 && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold text-[#3d2535]">{items.length} image{items.length !== 1 ? 's' : ''} selected</h2>
+              <h2 className="text-sm font-semibold text-[#0E1A14]">{items.length} image{items.length !== 1 ? 's' : ''} selected</h2>
               <button onClick={() => { items.forEach((i) => URL.revokeObjectURL(i.preview)); setItems([]) }}
-                className="text-xs text-[#7a5060] hover:text-red-500 transition-colors">Remove all</button>
+                className="text-xs text-[#4A5E55] hover:text-red-500 transition-colors">Remove all</button>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
               {items.map((item) => (
-                <div key={item.id} className="relative group rounded-xl overflow-hidden border border-[#edddd4] aspect-square">
+                <div key={item.id} className="relative group rounded-xl overflow-hidden border border-[#D4C9B0] aspect-square">
                   <img src={item.preview} alt={item.title} className="absolute inset-0 w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-[#3d2535]/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 p-1">
+                  <div className="absolute inset-0 bg-[#0E1A14]/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 p-1">
                     <p className="text-white text-[10px] font-medium text-center leading-tight line-clamp-2">{item.file.name}</p>
                     <button onClick={(e) => { e.stopPropagation(); removeItem(item.id) }}
                       className="bg-red-500/80 hover:bg-red-500 text-white p-1 rounded-lg transition-colors">
@@ -333,10 +333,10 @@ export default function BulkUploadPage() {
 
         {/* Global configuration */}
         {items.length > 0 && (
-          <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-6 mb-6 space-y-5">
+          <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-6 mb-6 space-y-5">
             <div>
-              <h2 className="font-heading text-lg font-medium text-[#3d2535]">Configure for all images</h2>
-              <p className="text-xs text-[#7a5060] mt-0.5">
+              <h2 className="font-heading text-lg font-medium text-[#0E1A14]">Configure for all images</h2>
+              <p className="text-xs text-[#4A5E55] mt-0.5">
                 {useAI
                   ? 'These apply to all images. You can edit each one individually after generation.'
                   : 'These settings will be applied to all images when saving.'}
@@ -347,21 +347,21 @@ export default function BulkUploadPage() {
             <div
               className={`flex items-start gap-4 p-4 rounded-xl border-2 transition-all cursor-pointer ${
                 useAI
-                  ? 'bg-[#c9829e]/8 border-[#c9829e]/40'
-                  : 'bg-[#fdf8f5] border-[#edddd4] hover:border-[#e8b4c8]'
+                  ? 'bg-[#B58563]/8 border-[#B58563]/40'
+                  : 'bg-[#F5EFE3] border-[#D4C9B0] hover:border-[#D4C9B0]'
               }`}
               onClick={() => setUseAI((v) => !v)}
             >
               {/* Toggle pill */}
-              <div className={`relative flex-shrink-0 mt-0.5 h-6 w-11 rounded-full transition-colors duration-200 ${useAI ? 'bg-[#c9829e]' : 'bg-[#d4c4cc]'}`}>
+              <div className={`relative flex-shrink-0 mt-0.5 h-6 w-11 rounded-full transition-colors duration-200 ${useAI ? 'bg-[#B58563]' : 'bg-[#4A5E55]'}`}>
                 <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${useAI ? 'translate-x-5' : 'translate-x-0'}`} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#3d2535] flex items-center gap-1.5">
-                  <Brain className={`h-3.5 w-3.5 transition-colors ${useAI ? 'text-[#c9829e]' : 'text-[#c5adb8]'}`} />
+                <p className="text-sm font-semibold text-[#0E1A14] flex items-center gap-1.5">
+                  <Brain className={`h-3.5 w-3.5 transition-colors ${useAI ? 'text-[#B58563]' : 'text-[#4A5E55]'}`} />
                   Generate content with AI
                 </p>
-                <p className="text-xs text-[#7a5060] mt-0.5 leading-relaxed">
+                <p className="text-xs text-[#4A5E55] mt-0.5 leading-relaxed">
                   {useAI
                     ? 'Claude AI will generate title, category, image prompt and motion prompt for each image'
                     : 'Images will be saved without prompts. You can add prompts manually later.'}
@@ -380,7 +380,7 @@ export default function BulkUploadPage() {
                     className="sr-only"
                   />
                   <div className={`h-5 w-5 rounded flex items-center justify-center border-2 transition-colors ${
-                    generateMotionPrompts ? 'bg-[#c9829e] border-[#c9829e]' : 'bg-[#fdf8f5] border-[#edddd4] group-hover:border-[#c9829e]'
+                    generateMotionPrompts ? 'bg-[#B58563] border-[#B58563]' : 'bg-[#F5EFE3] border-[#D4C9B0] group-hover:border-[#B58563]'
                   }`}>
                     {generateMotionPrompts && (
                       <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -390,11 +390,11 @@ export default function BulkUploadPage() {
                   </div>
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-[#3d2535] flex items-center gap-1.5">
-                    <Video className="h-3.5 w-3.5 text-[#c9829e]" />
+                  <span className="text-sm font-medium text-[#0E1A14] flex items-center gap-1.5">
+                    <Video className="h-3.5 w-3.5 text-[#B58563]" />
                     Generate Motion Prompts
                   </span>
-                  <p className="text-xs text-[#7a5060]">
+                  <p className="text-xs text-[#4A5E55]">
                     {generateMotionPrompts ? 'Both image and motion prompts will be generated' : 'Only image prompts will be generated'}
                   </p>
                 </div>
@@ -403,9 +403,9 @@ export default function BulkUploadPage() {
 
             {/* Category */}
             <div>
-              <label className="block text-sm font-medium text-[#7a5060] mb-2">
+              <label className="block text-sm font-medium text-[#4A5E55] mb-2">
                 {useAI
-                  ? <>Fallback Category <span className="text-[#c5adb8] font-normal">(AI will auto-detect per image)</span></>
+                  ? <>Fallback Category <span className="text-[#4A5E55] font-normal">(AI will auto-detect per image)</span></>
                   : 'Category'}
               </label>
               <select value={globalCategoryId} onChange={(e) => setGlobalCategoryId(e.target.value)} className={inputClass}>
@@ -416,12 +416,12 @@ export default function BulkUploadPage() {
 
             {/* Tags */}
             <div>
-              <label className="block text-sm font-medium text-[#7a5060] mb-2">Tags</label>
+              <label className="block text-sm font-medium text-[#4A5E55] mb-2">Tags</label>
               <div className="flex flex-wrap gap-2 mb-3">
                 {TAG_OPTIONS.map((tag) => (
                   <button key={tag} type="button" onClick={() => toggleGlobalTag(tag)}
                     className={`px-3 py-1.5 rounded-[30px] text-xs font-medium transition-colors ${
-                      globalTags.includes(tag) ? 'bg-[#3d2535] text-[#fdf8f5]' : 'bg-[#fdf8f5] border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e]'
+                      globalTags.includes(tag) ? 'bg-[#0E1A14] text-[#F5EFE3]' : 'bg-[#F5EFE3] border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563]'
                     }`}>{tag}</button>
                 ))}
               </div>
@@ -430,12 +430,12 @@ export default function BulkUploadPage() {
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addGlobalCustomTag())}
                   placeholder="Add custom tag…" className={`flex-1 ${inputClass}`} />
                 <button type="button" onClick={addGlobalCustomTag}
-                  className="px-4 py-2.5 rounded-xl bg-[#fdf8f5] border border-[#edddd4] text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">Add</button>
+                  className="px-4 py-2.5 rounded-xl bg-[#F5EFE3] border border-[#D4C9B0] text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">Add</button>
               </div>
               {globalTags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-2">
                   {globalTags.map((t) => (
-                    <span key={t} className="flex items-center gap-1 bg-[#c9829e]/10 text-[#c9829e] text-xs px-2 py-1 rounded-lg">
+                    <span key={t} className="flex items-center gap-1 bg-[#B58563]/10 text-[#B58563] text-xs px-2 py-1 rounded-lg">
                       {t}<button onClick={() => setGlobalTags((p) => p.filter((x) => x !== t))}>×</button>
                     </span>
                   ))}
@@ -473,28 +473,28 @@ export default function BulkUploadPage() {
     return (
       <div className="p-8 max-w-3xl mx-auto">
         <div className="mb-8">
-          <h1 className="font-heading text-3xl font-light text-[#3d2535] mb-1">Generating Prompts</h1>
-          <p className="text-sm text-[#7a5060]">
+          <h1 className="font-heading text-3xl font-light text-[#0E1A14] mb-1">Generating Prompts</h1>
+          <p className="text-sm text-[#4A5E55]">
             Claude is analysing each image and writing {generateMotionPrompts ? 'image + motion prompts' : 'image prompts'}…
           </p>
         </div>
-        <div className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-8 mb-6 text-center">
-          <Sparkles className="h-10 w-10 text-[#c9829e] mx-auto mb-4" />
-          <p className="font-heading text-xl text-[#3d2535] mb-2">
+        <div className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-8 mb-6 text-center">
+          <Sparkles className="h-10 w-10 text-[#B58563] mx-auto mb-4" />
+          <p className="font-heading text-xl text-[#0E1A14] mb-2">
             Generating {genProgress.current} / {genProgress.total}…
           </p>
-          <div className="w-full bg-[#edddd4] rounded-full h-3 mb-2 overflow-hidden">
+          <div className="w-full bg-[#D4C9B0] rounded-full h-3 mb-2 overflow-hidden">
             <div className="h-3 rounded-full transition-all duration-500"
-              style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #c9829e, #d4a574)' }} />
+              style={{ width: `${pct}%`, background: 'linear-gradient(90deg, #B58563, #B58563)' }} />
           </div>
-          <p className="text-sm text-[#7a5060]">{pct}% complete</p>
+          <p className="text-sm text-[#4A5E55]">{pct}% complete</p>
         </div>
         <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
           {items.map((item) => (
-            <div key={item.id} className="relative rounded-xl overflow-hidden aspect-square border border-[#edddd4]">
+            <div key={item.id} className="relative rounded-xl overflow-hidden aspect-square border border-[#D4C9B0]">
               <img src={item.preview} alt={item.title} className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 flex items-center justify-center">
-                {item.status === 'generating' && <div className="bg-[#3d2535]/70 rounded-full p-1.5"><Loader2 className="h-4 w-4 text-white animate-spin" /></div>}
+                {item.status === 'generating' && <div className="bg-[#0E1A14]/70 rounded-full p-1.5"><Loader2 className="h-4 w-4 text-white animate-spin" /></div>}
                 {item.status === 'done' && <div className="bg-emerald-500/80 rounded-full p-1.5"><CheckCircle className="h-4 w-4 text-white" /></div>}
                 {item.status === 'error' && <div className="bg-red-500/80 rounded-full p-1.5"><AlertCircle className="h-4 w-4 text-white" /></div>}
               </div>
@@ -511,24 +511,24 @@ export default function BulkUploadPage() {
       <div className="p-8 max-w-5xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-heading text-3xl font-light text-[#3d2535] mb-1">
+            <h1 className="font-heading text-3xl font-light text-[#0E1A14] mb-1">
               {useAI ? 'Review & Edit' : 'Review & Add Details'}
             </h1>
-            <p className="text-sm text-[#7a5060]">
+            <p className="text-sm text-[#4A5E55]">
               {useAI
                 ? `${items.filter((i) => i.status === 'done').length} of ${items.length} generated. Edit any field before saving.`
                 : 'Fill in prompts manually or leave empty for now. You can always edit later from the prompts list.'}
             </p>
           </div>
           <button onClick={() => setStage('upload')}
-            className="flex items-center gap-2 text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors">
+            className="flex items-center gap-2 text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
             <ArrowLeft className="h-4 w-4" />Back
           </button>
         </div>
 
         <div className="space-y-6 mb-8">
           {items.map((item) => (
-            <div key={item.id} className="bg-[#fff0eb] border border-[#edddd4] rounded-2xl overflow-hidden">
+            <div key={item.id} className="bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl overflow-hidden">
               <div className="flex gap-0">
                 {/* Thumbnail */}
                 <div className="relative w-40 shrink-0 self-stretch min-h-[200px]">
@@ -543,14 +543,14 @@ export default function BulkUploadPage() {
                 {/* Fields */}
                 <div className="flex-1 p-5 grid grid-cols-2 gap-4">
                   <div className="col-span-2 sm:col-span-1">
-                    <label className="block text-xs font-medium text-[#7a5060] mb-1">Title</label>
+                    <label className="block text-xs font-medium text-[#4A5E55] mb-1">Title</label>
                     <input type="text" value={item.title}
                       onChange={(e) => updateItem(item.id, { title: e.target.value })}
                       className={inputClass} />
                   </div>
 
                   <div className="col-span-2 sm:col-span-1">
-                    <label className="block text-xs font-medium text-[#7a5060] mb-1">Category</label>
+                    <label className="block text-xs font-medium text-[#4A5E55] mb-1">Category</label>
                     <select value={item.categoryId}
                       onChange={(e) => updateItem(item.id, { categoryId: e.target.value })}
                       className={inputClass}>
@@ -560,13 +560,13 @@ export default function BulkUploadPage() {
                   </div>
 
                   <div className="col-span-2">
-                    <label className="block text-xs font-medium text-[#7a5060] mb-1">Tags</label>
+                    <label className="block text-xs font-medium text-[#4A5E55] mb-1">Tags</label>
                     <div className="flex flex-wrap gap-1.5">
                       {TAG_OPTIONS.map((tag) => (
                         <button key={tag} type="button"
                           onClick={() => toggleItemTag(item.id, tag, item.tags)}
                           className={`px-2.5 py-1 rounded-[30px] text-xs font-medium transition-colors ${
-                            item.tags.includes(tag) ? 'bg-[#3d2535] text-[#fdf8f5]' : 'bg-[#fdf8f5] border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e]'
+                            item.tags.includes(tag) ? 'bg-[#0E1A14] text-[#F5EFE3]' : 'bg-[#F5EFE3] border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563]'
                           }`}>{tag}</button>
                       ))}
                     </div>
@@ -574,7 +574,7 @@ export default function BulkUploadPage() {
 
                   {/* Image prompt — half-width when motion prompt column is also shown */}
                   <div className={(!useAI || generateMotionPrompts) ? 'col-span-2 sm:col-span-1' : 'col-span-2'}>
-                    <label className="block text-xs font-medium text-[#7a5060] mb-1">Image Prompt</label>
+                    <label className="block text-xs font-medium text-[#4A5E55] mb-1">Image Prompt</label>
                     <textarea value={item.imagePrompt}
                       onChange={(e) => updateItem(item.id, { imagePrompt: e.target.value })}
                       rows={5}
@@ -585,8 +585,8 @@ export default function BulkUploadPage() {
                   {/* Motion prompt — always shown when no AI (user fills manually), or when AI + motion checked */}
                   {(!useAI || generateMotionPrompts) && (
                     <div className="col-span-2 sm:col-span-1">
-                      <label className="block text-xs font-medium text-[#7a5060] mb-1 flex items-center gap-1">
-                        <Video className="h-3 w-3 text-[#c9829e]" />
+                      <label className="block text-xs font-medium text-[#4A5E55] mb-1 flex items-center gap-1">
+                        <Video className="h-3 w-3 text-[#B58563]" />
                         Motion Prompt
                       </label>
                       <textarea value={item.motionPrompt}
@@ -600,23 +600,23 @@ export default function BulkUploadPage() {
                   {/* Video slot — always shown when no AI; when AI, only shown if motion prompt has content */}
                   {(!useAI || (generateMotionPrompts && item.motionPrompt)) && (
                     <div className="col-span-2">
-                      <label className="block text-xs font-medium text-[#7a5060] mb-1.5 flex items-center gap-1">
-                        <Video className="h-3 w-3 text-[#c9829e]" />
+                      <label className="block text-xs font-medium text-[#4A5E55] mb-1.5 flex items-center gap-1">
+                        <Video className="h-3 w-3 text-[#B58563]" />
                         Motion Video
-                        <span className="text-[#c5adb8] font-normal ml-1">(optional)</span>
+                        <span className="text-[#4A5E55] font-normal ml-1">(optional)</span>
                       </label>
                       {item.videoFile ? (
-                        <div className="flex items-center gap-3 bg-[#fdf8f5] border border-[#edddd4] rounded-xl px-4 py-2.5">
+                        <div className="flex items-center gap-3 bg-[#F5EFE3] border border-[#D4C9B0] rounded-xl px-4 py-2.5">
                           <Video className="h-4 w-4 text-emerald-500 shrink-0" />
-                          <span className="text-xs text-[#3d2535] truncate flex-1">{item.videoFile.name}</span>
+                          <span className="text-xs text-[#0E1A14] truncate flex-1">{item.videoFile.name}</span>
                           <button type="button"
                             onClick={() => updateItem(item.id, { videoFile: undefined })}
-                            className="text-xs text-[#7a5060] hover:text-red-500 transition-colors shrink-0">
+                            className="text-xs text-[#4A5E55] hover:text-red-500 transition-colors shrink-0">
                             Remove
                           </button>
                         </div>
                       ) : (
-                        <label className="flex items-center gap-2 text-xs text-[#7a5060] cursor-pointer border border-dashed border-[#edddd4] rounded-xl px-4 py-3 hover:border-[#c9829e] hover:text-[#c9829e] hover:bg-[#fff0eb] transition-all w-fit">
+                        <label className="flex items-center gap-2 text-xs text-[#4A5E55] cursor-pointer border border-dashed border-[#D4C9B0] rounded-xl px-4 py-3 hover:border-[#B58563] hover:text-[#B58563] hover:bg-[#EDE7D6] transition-all w-fit">
                           <Video className="h-3.5 w-3.5" />
                           Upload video (optional)
                           <input type="file" accept=".mp4,.mov,.webm,video/*" className="hidden"
@@ -652,11 +652,11 @@ export default function BulkUploadPage() {
     return (
       <div className="p-8 max-w-xl mx-auto flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="h-20 w-20 rounded-full bg-[#c9829e]/15 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="h-10 w-10 text-[#c9829e]" />
+          <div className="h-20 w-20 rounded-full bg-[#B58563]/15 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="h-10 w-10 text-[#B58563]" />
           </div>
-          <h1 className="font-heading text-4xl font-light text-[#3d2535] mb-3">Done!</h1>
-          <p className="text-[#7a5060] text-lg mb-8">
+          <h1 className="font-heading text-4xl font-light text-[#0E1A14] mb-3">Done!</h1>
+          <p className="text-[#4A5E55] text-lg mb-8">
             {savedCount} image{savedCount !== 1 ? 's' : ''} added to your library.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -666,7 +666,7 @@ export default function BulkUploadPage() {
             </Link>
             <button
               onClick={() => { setItems([]); setGlobalCategoryId(''); setGlobalTags([]); setGenerateMotionPrompts(false); setUseAI(false); setStage('upload') }}
-              className="px-8 py-3 rounded-[30px] font-medium border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535] transition-all text-sm">
+              className="px-8 py-3 rounded-[30px] font-medium border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14] transition-all text-sm">
               Upload More
             </button>
           </div>

@@ -15,7 +15,7 @@ export default async function AdminPrompts() {
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
-        <h1 className="font-heading text-3xl font-light text-[#3d2535]">Prompts</h1>
+        <h1 className="font-heading text-3xl font-black text-[#0E1A14]">Prompts</h1>
         <Link href="/admin/prompts/new" className="btn-gradient flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white">
           <Plus className="h-4 w-4" />
           Add New Prompt

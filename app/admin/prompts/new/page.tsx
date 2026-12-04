@@ -9,10 +9,10 @@ export default async function NewPromptPage() {
 
   return (
     <div className="p-8">
-      <Link href="/admin/prompts" className="inline-flex items-center gap-1.5 text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors mb-6">
+      <Link href="/admin/prompts" className="inline-flex items-center gap-1.5 text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors mb-6">
         <ChevronLeft className="h-4 w-4" />Back to Prompts
       </Link>
-      <h1 className="font-heading text-3xl font-light text-[#3d2535] mb-8">Add New Prompt</h1>
+      <h1 className="font-heading text-3xl font-black text-[#0E1A14] mb-8">Add New Prompt</h1>
       <PromptForm categories={categories ?? []} />
     </div>
   )

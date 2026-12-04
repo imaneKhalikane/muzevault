@@ -24,22 +24,22 @@ export default function OnboardingTooltip() {
   if (!visible) return null
 
   return (
-    <div className="relative bg-[#fff0eb] border border-[#edddd4] rounded-2xl p-6 mb-8">
-      <button onClick={dismiss} className="absolute top-4 right-4 text-[#7a5060] hover:text-[#3d2535] transition-colors">
+    <div className="relative bg-[#EDE7D6] border border-[#D4C9B0] rounded-2xl p-6 mb-8">
+      <button onClick={dismiss} className="absolute top-4 right-4 text-[#4A5E55] hover:text-[#0E1A14] transition-colors">
         <X className="h-5 w-5" />
       </button>
-      <h3 className="font-heading text-xl font-medium text-[#3d2535] mb-1">How to Use These Prompts</h3>
-      <p className="text-sm text-[#7a5060] mb-6 font-light">Follow these 3 steps to create your AI talking-head video</p>
+      <h3 className="font-heading text-xl font-black text-[#0E1A14] mb-1">How to Use These Prompts</h3>
+      <p className="text-sm text-[#4A5E55] mb-6">Follow these 3 steps to create your AI talking-head video</p>
       <div className="grid sm:grid-cols-3 gap-4">
         {STEPS.map(({ icon: Icon, label, desc }, i) => (
           <div key={label} className="flex items-start gap-3">
-            <div className="flex-shrink-0 h-9 w-9 rounded-lg bg-[#c9829e]/10 flex items-center justify-center">
-              <Icon className="h-4 w-4 text-[#c9829e]" />
+            <div className="flex-shrink-0 h-9 w-9 rounded-lg bg-[#1A3A2E]/10 flex items-center justify-center">
+              <Icon className="h-4 w-4 text-[#1A3A2E]" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-[#c9829e] mb-1">Step {i + 1}</div>
-              <p className="text-sm font-medium text-[#3d2535]">{label}</p>
-              <p className="text-xs text-[#7a5060] mt-0.5 font-light">{desc}</p>
+              <div className="text-xs font-semibold text-[#B58563] mb-1">Step {i + 1}</div>
+              <p className="text-sm font-semibold text-[#0E1A14]">{label}</p>
+              <p className="text-xs text-[#4A5E55] mt-0.5">{desc}</p>
             </div>
           </div>
         ))}

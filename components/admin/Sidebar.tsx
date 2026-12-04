@@ -24,10 +24,10 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="w-60 flex-shrink-0 bg-[#fff0eb] border-r border-[#edddd4] min-h-screen flex flex-col">
-      <div className="p-6 border-b border-[#edddd4]">
+    <aside className="w-60 flex-shrink-0 bg-[#EDE7D6] border-r border-[#D4C9B0] min-h-screen flex flex-col">
+      <div className="p-6 border-b border-[#D4C9B0]">
         <Link href="/admin">
-          <span className="font-heading text-lg font-semibold text-[#3d2535]">Solène</span>
+          <span className="font-heading text-lg font-black text-[#0E1A14]">Clara</span>
           <div className="site-subtitle mt-0.5">AI Creator Vault</div>
         </Link>
       </div>
@@ -42,8 +42,8 @@ export default function Sidebar() {
               className={clsx(
                 'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
                 active
-                  ? 'bg-[#c9829e]/15 text-[#c9829e]'
-                  : 'text-[#7a5060] hover:bg-[#fde8de] hover:text-[#3d2535]'
+                  ? 'bg-[#1A3A2E]/15 text-[#1A3A2E]'
+                  : 'text-[#4A5E55] hover:bg-[#D4C9B0] hover:text-[#0E1A14]'
               )}
             >
               <Icon className="h-4 w-4" />
@@ -53,10 +53,10 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-[#edddd4]">
+      <div className="p-4 border-t border-[#D4C9B0]">
         <button
           onClick={signOut}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#7a5060] hover:bg-red-50 hover:text-red-500 transition-colors"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#4A5E55] hover:bg-red-50 hover:text-red-500 transition-colors"
         >
           <LogOut className="h-4 w-4" />
           Logout

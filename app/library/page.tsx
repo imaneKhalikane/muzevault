@@ -23,16 +23,16 @@ export default async function LibraryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fdf8f5]">
+    <div className="min-h-screen bg-[#F5EFE3]">
       {/* Nav */}
-      <nav className="sticky top-0 z-40 border-b border-[#edddd4] bg-[#fdf8f5]/90 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b border-[#D4C9B0] bg-[#F5EFE3]/90 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center justify-between">
           <Link href="/library">
-            <span className="font-heading text-lg font-semibold text-[#3d2535]">Solène</span>
+            <span className="font-heading text-lg font-black text-[#0E1A14]">Clara</span>
             <div className="site-subtitle">AI Creator Vault</div>
           </Link>
           <form action={handleSignOut}>
-            <button type="submit" className="text-sm text-[#7a5060] hover:text-[#3d2535] transition-colors font-medium">
+            <button type="submit" className="text-sm text-[#4A5E55] hover:text-[#0E1A14] transition-colors font-medium">
               Sign out
             </button>
           </form>

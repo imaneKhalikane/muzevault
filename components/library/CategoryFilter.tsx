@@ -21,8 +21,8 @@ export default function CategoryFilter({ categories, active, onChange }: Props) 
           className={clsx(
             'flex-shrink-0 px-4 py-2 rounded-[30px] text-sm font-medium transition-all',
             active === cat.slug
-              ? 'bg-[#3d2535] text-[#fdf8f5]'
-              : 'bg-transparent border border-[#edddd4] text-[#7a5060] hover:border-[#c9829e] hover:text-[#3d2535]'
+              ? 'bg-[#1A3A2E] text-[#F5EFE3]'
+              : 'bg-transparent border border-[#D4C9B0] text-[#4A5E55] hover:border-[#B58563] hover:text-[#0E1A14]'
           )}
         >
           {cat.name}
