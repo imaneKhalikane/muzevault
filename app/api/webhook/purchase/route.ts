@@ -20,51 +20,51 @@ async function sendWelcomeEmail(email: string, firstName: string, loginUrl: stri
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'Solène <muzevault@solene.studiolumai.com>',
+      from: 'Clara <muzevault@clara.studiolumai.com>',
       to: email,
-      subject: 'Welcome to Solène Content Vault — your access is ready ✨',
+      subject: 'Welcome to Clara AI Creator Vault — your access is ready ✨',
       html: `
-        <div style="font-family: 'Inter', sans-serif; max-width: 560px; margin: 0 auto; background: #fdf8f5; padding: 48px 40px; color: #3d2535;">
+        <div style="font-family: 'Inter', sans-serif; max-width: 560px; margin: 0 auto; background: #F5EFE3; padding: 48px 40px; color: #0E1A14;">
 
-          <h1 style="font-family: serif; font-size: 28px; font-weight: 400; margin: 0 0 4px 0; color: #3d2535;">Solène</h1>
-          <p style="font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #c9829e; margin: 0 0 32px 0;">AI Creator Vault</p>
+          <h1 style="font-family: serif; font-size: 28px; font-weight: 400; margin: 0 0 4px 0; color: #0E1A14;">Clara</h1>
+          <p style="font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #B58563; margin: 0 0 32px 0;">AI Creator Vault</p>
 
-          <p style="font-size: 15px; color: #3d2535; line-height: 1.7; margin: 0 0 8px 0;">${greeting}</p>
-          <h2 style="font-size: 22px; font-weight: 600; margin: 0 0 16px 0; line-height: 1.3;">Welcome to Solène Content Vault — we're so excited to have you!</h2>
+          <p style="font-size: 15px; color: #0E1A14; line-height: 1.7; margin: 0 0 8px 0;">${greeting}</p>
+          <h2 style="font-size: 22px; font-weight: 600; margin: 0 0 16px 0; line-height: 1.3; color: #0E1A14;">Welcome to Clara AI Creator Vault — we're so excited to have you!</h2>
 
-          <p style="font-size: 15px; color: #3d2535; line-height: 1.7; margin: 0 0 32px 0;">
+          <p style="font-size: 15px; color: #0E1A14; line-height: 1.7; margin: 0 0 32px 0;">
             Your access is ready. Click the button below to set your password and step inside your vault.
           </p>
 
           <div style="margin: 32px 0;">
-            <a href="${loginUrl}" style="display: inline-block; background: linear-gradient(135deg, #c9829e, #d4a574); color: white; font-weight: 600; font-size: 15px; padding: 16px 36px; text-decoration: none; letter-spacing: 0.05em; border-radius: 8px;">
+            <a href="${loginUrl}" style="display: inline-block; background: #1A3A2E; color: #F5EFE3; font-weight: 700; font-size: 15px; padding: 16px 36px; text-decoration: none; letter-spacing: 0.05em; border-radius: 10px;">
               Set My Password &amp; Enter the Vault
             </a>
           </div>
 
-          <p style="font-size: 14px; color: #3d2535; line-height: 1.7; margin: 0 0 8px 0;">Inside your vault you'll find:</p>
+          <p style="font-size: 14px; color: #0E1A14; line-height: 1.7; margin: 0 0 8px 0;">Inside your vault you'll find:</p>
           <ul style="list-style: none; padding: 0; margin: 0 0 32px 0;">
-            <li style="font-size: 14px; color: #3d2535; line-height: 1.8; padding: 4px 0;">✨ Curated AI image prompts</li>
-            <li style="font-size: 14px; color: #3d2535; line-height: 1.8; padding: 4px 0;">🎬 Motion prompts to animate your avatar</li>
-            <li style="font-size: 14px; color: #3d2535; line-height: 1.8; padding: 4px 0;">📁 Organised by category (Beauty, Fashion, Fitness and more)</li>
-            <li style="font-size: 14px; color: #3d2535; line-height: 1.8; padding: 4px 0;">📋 One click to copy any prompt</li>
+            <li style="font-size: 14px; color: #0E1A14; line-height: 1.8; padding: 4px 0;">✨ Curated AI image prompts</li>
+            <li style="font-size: 14px; color: #0E1A14; line-height: 1.8; padding: 4px 0;">🎬 Motion prompts to animate your avatar</li>
+            <li style="font-size: 14px; color: #0E1A14; line-height: 1.8; padding: 4px 0;">📁 Organised by category (Beauty, Fashion, Fitness and more)</li>
+            <li style="font-size: 14px; color: #0E1A14; line-height: 1.8; padding: 4px 0;">📋 One click to copy any prompt</li>
           </ul>
 
-          <p style="font-size: 14px; color: #3d2535; line-height: 1.7; margin: 0 0 32px 0;">
+          <p style="font-size: 14px; color: #0E1A14; line-height: 1.7; margin: 0 0 32px 0;">
             If you have any issues accessing your vault, just reply to this email and I'll sort it out for you personally.
           </p>
 
-          <div style="border-top: 1px solid #edddd4; padding-top: 24px; margin-top: 8px;">
-            <p style="font-size: 14px; color: #3d2535; line-height: 1.7; margin: 0 0 4px 0;">Welcome to the community!</p>
-            <p style="font-size: 14px; color: #7a5060; margin: 0 0 16px 0;">With love,<br/><strong style="color: #3d2535;">Solène</strong></p>
+          <div style="border-top: 1px solid #D4C9B0; padding-top: 24px; margin-top: 8px;">
+            <p style="font-size: 14px; color: #0E1A14; line-height: 1.7; margin: 0 0 4px 0;">Welcome to the community!</p>
+            <p style="font-size: 14px; color: #4A5E55; margin: 0 0 16px 0;">With love,<br/><strong style="color: #0E1A14;">Clara</strong></p>
           </div>
 
-          <div style="border-top: 1px solid #edddd4; padding-top: 16px; margin-top: 8px;">
-            <p style="font-size: 12px; color: #b09098; margin: 0 0 4px 0;">
-              <a href="https://muzevault.studiolumai.com" style="color: #c9829e; text-decoration: none;">muzevault.studiolumai.com</a>
-              &nbsp;·&nbsp; instagram: @iamsolene.ai
+          <div style="border-top: 1px solid #D4C9B0; padding-top: 16px; margin-top: 8px;">
+            <p style="font-size: 12px; color: #4A5E55; margin: 0 0 4px 0;">
+              <a href="https://muzevault.studiolumai.com" style="color: #B58563; text-decoration: none;">muzevault.studiolumai.com</a>
+              &nbsp;·&nbsp; instagram: @claravale.ai
             </p>
-            <p style="font-size: 11px; color: #b09098; margin: 8px 0 0 0; line-height: 1.5;">
+            <p style="font-size: 11px; color: #4A5E55; margin: 8px 0 0 0; line-height: 1.5;">
               This link expires in 24 hours. If you didn't make a purchase, ignore this email.
             </p>
           </div>
