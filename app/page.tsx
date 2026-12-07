@@ -7,29 +7,29 @@ import {
 import { createClient } from '@/lib/supabase/server'
 
 const HERO_GRID = [
-  '/hero/2026-05-25 Editorial Higgsfield 008.png',
-  '/hero/2026-05-25 Editorial Higgsfield 009.png',
-  '/hero/2026-05-25 Editorial Higgsfield 012.png',
-  '/hero/2026-05-25 Editorial Higgsfield 013.png',
-  '/hero/2026-05-25 Editorial Higgsfield 016.png',
-  '/hero/2026-05-25 Editorial Higgsfield 017.png',
-  '/hero/2026-05-25 Portrait Higgsfield 012.png',
-  '/hero/2026-05-25 Portrait Higgsfield 017.png',
+  '/hero/clara-6.webp',
+  '/hero/clara-7.webp',
+  '/hero/clara-8.webp',
+  '/hero/clara-9.webp',
+  '/hero/clara-10.webp',
+  '/hero/clara-11.webp',
+  '/hero/clara-12.webp',
+  '/hero/clara-13.webp',
 ]
 
 const CAROUSEL_IMAGES = [
-  '/hero/2026-05-25 Editorial Higgsfield 008.png',
-  '/hero/2026-05-25 Editorial Higgsfield 009.png',
-  '/hero/2026-05-25 Editorial Higgsfield 012.png',
-  '/hero/2026-05-25 Editorial Higgsfield 013.png',
-  '/hero/2026-05-25 Editorial Higgsfield 015.png',
-  '/hero/2026-05-25 Editorial Higgsfield 016.png',
-  '/hero/2026-05-25 Editorial Higgsfield 017.png',
-  '/hero/2026-05-25 Editorial Higgsfield 018.png',
-  '/hero/2026-05-25 Portrait Higgsfield 012.png',
-  '/hero/2026-05-25 Portrait Higgsfield 017.png',
-  '/hero/2026-05-25 Travel Higgsfield 025.png',
-  '/hero/hf_20260602_092513_d48fbe36-bb9a-4df1-acbb-6bb1b99ac558.png',
+  '/hero/clara-6.webp',
+  '/hero/clara-7.webp',
+  '/hero/clara-8.webp',
+  '/hero/clara-9.webp',
+  '/hero/clara-10.webp',
+  '/hero/clara-11.webp',
+  '/hero/clara-12.webp',
+  '/hero/clara-13.webp',
+  '/hero/clara-14.webp',
+  '/hero/clara-15.webp',
+  '/hero/clara-16.webp',
+  '/hero/clara-17.webp',
 ]
 
 const TESTIMONIALS = [
