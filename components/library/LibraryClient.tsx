@@ -38,10 +38,10 @@ export default function LibraryClient({ categories, prompts }: Props) {
   }, [activeCategory, filterMotion, prompts])
 
   const FIXED_BANNER = [
-    '/hero/2026-05-25 Editorial Higgsfield 015.png',
-    '/hero/2026-05-25 Editorial Higgsfield 018.png',
-    '/hero/2026-05-25 Travel Higgsfield 025.png',
-    '/hero/hf_20260602_092513_d48fbe36-bb9a-4df1-acbb-6bb1b99ac558.png',
+    '/hero/clara-18.webp',
+    '/hero/clara-19.webp',
+    '/hero/clara-20.webp',
+    '/hero/clara-23.webp',
   ]
 
   return (
@@ -72,13 +72,13 @@ export default function LibraryClient({ categories, prompts }: Props) {
 
         {/* Instagram — top right */}
         <a
-          href="https://www.instagram.com/iamsolene.ai/"
+          href="https://www.instagram.com/claravale.ai/"
           target="_blank"
           rel="noopener noreferrer"
           className="absolute top-4 right-6 flex items-center gap-1.5 text-xs text-[#B58563] bg-[#F5EFE3]/70 backdrop-blur-sm rounded-full px-3 py-1.5 border border-[#D4C9B0] hover:bg-[#EDE7D6] transition-colors"
         >
           <Instagram className="h-3.5 w-3.5" />
-          @iamsolene.ai
+          @claravale.ai
         </a>
       </div>
 
