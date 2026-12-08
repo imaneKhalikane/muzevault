@@ -41,7 +41,7 @@ export default function LibraryClient({ categories, prompts }: Props) {
     '/hero/clara-18.webp',
     '/hero/clara-19.webp',
     '/hero/clara-20.webp',
-    '/hero/clara-23.webp',
+    '/hero/clara-24.webp',
   ]
 
   return (
