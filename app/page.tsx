@@ -145,7 +145,7 @@ const FAQS = [
   },
   {
     q: 'What is your refund policy?',
-    a: 'We offer a 7-day money-back guarantee. If the vault is not right for you, email us and we will refund you, no questions asked.',
+    a: 'You get instant access to the full vault the moment you buy, so all sales are final. Once you buy, there are no refunds.',
   },
 ]
 
@@ -245,7 +245,7 @@ export default async function LandingPage() {
 
           {/* Quick trust signals in hero */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/75 text-sm">
-            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-[#B58563]" /> 7-day money-back guarantee</span>
+            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-[#B58563]" /> One payment of $39</span>
             <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-[#B58563]" /> Instant access after purchase</span>
             <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-[#B58563]" /> Lifetime deal — no subscription</span>
           </div>
@@ -410,7 +410,6 @@ export default async function LandingPage() {
                   'Searchable, filterable vault interface',
                   'One-click copy for every prompt',
                   'Commercial use allowed',
-                  '7-day money-back guarantee',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <div className="mt-0.5 h-5 w-5 rounded-full bg-[#1A3A2E]/10 flex items-center justify-center shrink-0">
@@ -429,7 +428,7 @@ export default async function LandingPage() {
               </Link>
               <p className="text-center text-sm text-[#4A5E55] mt-3">
                 <Shield className="inline h-3.5 w-3.5 mr-1 mb-0.5" />
-                7-day money-back guarantee · No subscription · No hidden fees
+                Instant access · No subscription · No hidden fees
               </p>
             </div>
           </div>
@@ -586,7 +585,7 @@ export default async function LandingPage() {
             Get Access — $39 Lifetime Deal
           </Link>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[#4A5E55]">
-            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-[#B58563]" /> 7-day money-back guarantee</span>
+            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-[#B58563]" /> One payment of $39</span>
             <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-[#B58563]" /> Instant access</span>
             <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-[#B58563]" /> Lifetime access</span>
           </div>
