@@ -129,7 +129,7 @@ const FAQS = [
   },
   {
     q: 'What exactly is inside the vault?',
-    a: 'You get 300+ image prompts organised by category (Portrait, Editorial, UGC, Fashion, Commercial, Travel, and more), plus select motion prompts to animate your avatars. New prompts are added every week.',
+    a: 'You get 600+ image prompts organised by category (Portrait, Editorial, UGC, Fashion, Commercial, Travel, and more), plus select motion prompts to animate your avatars. New prompts are added every week.',
   },
   {
     q: 'Is this a subscription or one-time payment?',
@@ -257,7 +257,7 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
             { value: '500+', label: 'Creators inside' },
-            { value: '300+', label: 'Tested prompts' },
+            { value: '600+', label: 'Tested prompts' },
             { value: '8+', label: 'AI tools compatible' },
             { value: '$39', label: 'One-time, yours forever' },
           ].map(({ value, label }) => (
