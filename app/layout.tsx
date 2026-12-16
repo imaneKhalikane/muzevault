@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import AuthHashHandler from '@/components/AuthHashHandler'
+import MetaPixel from '@/components/MetaPixel'
 
 export const metadata: Metadata = {
   title: 'Clara — AI Creator Vault',
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="bg-[#F5EFE3] text-[#0E1A14] antialiased">
         <AuthHashHandler />
+        <MetaPixel />
         {children}
       </body>
     </html>
