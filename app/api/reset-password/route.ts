@@ -48,21 +48,21 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Solène <muzevault@solene.studiolumai.com>',
+        from: 'Clara <muzevault@clara.studiolumai.com>',
         to: normalizedEmail,
-        subject: 'Reset your Solène Content Vault password',
+        subject: 'Reset your Clara AI Creator Vault password',
         html: `
-          <div style="font-family: 'Inter', sans-serif; max-width: 520px; margin: 0 auto; background: #fdf8f5; padding: 48px 40px; color: #3d2535;">
-            <h1 style="font-family: serif; font-size: 28px; font-weight: 400; margin: 0 0 4px 0; color: #3d2535;">Solène</h1>
-            <p style="font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #c9829e; margin: 0 0 32px 0;">AI Creator Vault</p>
+          <div style="font-family: 'Inter', sans-serif; max-width: 520px; margin: 0 auto; background: #F5EFE3; padding: 48px 40px; color: #0E1A14;">
+            <h1 style="font-family: serif; font-size: 28px; font-weight: 400; margin: 0 0 4px 0; color: #0E1A14;">Clara</h1>
+            <p style="font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #B58563; margin: 0 0 32px 0;">AI Creator Vault</p>
             <h2 style="font-size: 22px; font-weight: 600; margin: 0 0 16px 0;">Reset your password</h2>
-            <p style="font-size: 15px; color: #3d2535; line-height: 1.7; margin: 0 0 32px 0;">
+            <p style="font-size: 15px; color: #0E1A14; line-height: 1.7; margin: 0 0 32px 0;">
               Click the button below to set a new password for your vault.
             </p>
-            <a href="${resetLink}" style="display: inline-block; background: linear-gradient(135deg, #c9829e, #d4a574); color: white; font-weight: 600; font-size: 15px; padding: 16px 36px; text-decoration: none; letter-spacing: 0.05em; border-radius: 8px;">
+            <a href="${resetLink}" style="display: inline-block; background: #1A3A2E; color: #F5EFE3; font-weight: 700; font-size: 15px; padding: 16px 36px; text-decoration: none; letter-spacing: 0.05em; border-radius: 10px;">
               Set New Password
             </a>
-            <p style="font-size: 12px; color: #b09098; margin-top: 32px; line-height: 1.5;">
+            <p style="font-size: 12px; color: #4A5E55; margin-top: 32px; line-height: 1.5;">
               This link expires in 24 hours. If you didn't request this, ignore this email.<br/>
               Questions? Just reply to this email.
             </p>
